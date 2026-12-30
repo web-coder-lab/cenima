@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cenima YouTube Player</title>
+<style>
+html,body,#player{margin:0;padding:0;width:100%;height:100%;min-width:200px;min-height:200px;overflow:hidden;background:#05050a}
+body{display:flex;align-items:center;justify-content:center}
+#player{position:relative}
+iframe{width:100%!important;height:100%!important;border:0}
+</style>
+</head>
+<body>
+<div id="player" aria-label="YouTube video player"></div>
+<!-- CENIMA_YOUTUBE_API_ADAPTER -->
+<script>
+(function(){
+  'use strict';
+  var current = null;
+  var options = {
+    onReady: function(){ if(window.CenimaNative) CenimaNative.onReady(); },
+    onError: function(message, code){ if(window.CenimaNative) CenimaNative.onError(String(message), Number(code)||0); },
+    onAutoplayBlocked: function(){ if(window.CenimaNative) CenimaNative.onAutoplayBlocked(); },
+    onRateUnavailable: function(rate){ if(window.CenimaNative) CenimaNative.onRateUnavailable(Number(rate)||1); }
+  };
+  window.cenimaYoutubePlayer = new window.CenimaYouTube.Player(document.getElementById('player'), options);
+  window.cenimaSync = function(state){ current=state||null; window.cenimaYoutubePlayer.sync(current); };
+  window.cenimaSetLocalAudio = function(volume, muted, ducking){ window.cenimaYoutubePlayer.setLocalAudio(volume, muted, ducking); };
+  window.cenimaPlayFromGesture = function(){ return window.cenimaYoutubePlayer.playFromGesture(); };
+})();
+</script>
+</body>
+</html>

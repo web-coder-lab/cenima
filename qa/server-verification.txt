@@ -1,0 +1,315 @@
+
+> cenima-desktop-server@4.0.1 verify
+> npm run check && node scripts/verify-project.js
+
+
+> cenima-desktop-server@4.0.1 check
+> node --check src/index.js && node --check src/db.js
+
+PASS src/index.js exists
+PASS src/db.js exists
+PASS public/index.html declares English
+PASS public/index.html combined inline JavaScript parses (2 inline blocks)
+PASS public/index.html asset resolves: /assets/brand/favicon-32.png
+PASS public/index.html asset resolves: /assets/brand/favicon-192.png
+PASS public/index.html asset resolves: /assets/brand/cenima-mark-48.png
+PASS public/index.html asset resolves: /assets/brand/cenima-stacked.png
+PASS public/index.html asset resolves: /assets/icons/microphone-muted.png
+PASS public/index.html asset resolves: /assets/icons/volume.png
+PASS public/index.html asset resolves: /assets/icons/fullscreen.png
+PASS public/index.html asset resolves: /assets/icons/logout.png
+PASS public/index.html asset resolves: /assets/reactions/laugh.png
+PASS public/index.html asset resolves: /assets/reactions/love.png
+PASS public/index.html asset resolves: /assets/reactions/popcorn.png
+PASS public/index.html asset resolves: /assets/reactions/clap.png
+PASS public/index.html asset resolves: /assets/states/reconnecting.png
+PASS public/index.html asset resolves: /assets/states/offline.png
+PASS public/index.html asset resolves: /assets/icons/microphone.png
+PASS public/index.html asset resolves: /assets/icons/volume-muted.png
+PASS public/index.html asset resolves: /assets/features/subtitles-cc.png
+PASS public/index.html asset resolves: /assets/icons/camera.png
+PASS public/index.html asset resolves: /assets/features/auto-duck.png
+PASS public/index.html asset resolves: /assets/features/person-volume.png
+PASS public/index.html asset resolves: /assets/features/countdown-curtain-left.png
+PASS public/index.html asset resolves: /assets/features/countdown-curtain-right.png
+PASS private/administration.html declares English
+PASS private/administration.html combined inline JavaScript parses (2 inline blocks)
+PASS private/administration.html asset resolves: /assets/brand/favicon-32.png
+PASS private/administration.html asset resolves: /assets/brand/cenima-mark-128.png
+PASS private/administration.html asset resolves: /assets/brand/cenima-mark-48.png
+PASS private/administration.html asset resolves: /assets/features/continue-watching.png
+PASS private/administration.html asset resolves: /assets/features/movie-queue.png
+PASS private/administration.html asset resolves: /assets/features/countdown.png
+PASS private/administration.html asset resolves: /assets/brand/cenima-stacked.png
+PASS private/administration.html asset resolves: /assets/icons/stop.png
+PASS private/administration.html asset resolves: /assets/icons/play.png
+PASS private/administration.html asset resolves: /assets/states/reconnecting.png
+PASS private/administration.html asset resolves: /assets/features/subtitles-cc.png
+PASS private/administration.html asset resolves: /assets/states/offline.png
+PASS private/administration.html asset resolves: /assets/features/countdown-curtain-left.png
+PASS private/administration.html asset resolves: /assets/features/countdown-curtain-right.png
+PASS private/administration.html asset resolves: /assets/icons/microphone-muted.png
+PASS private/administration.html asset resolves: /assets/icons/close.png
+PASS 106 transparent PNG assets present (found 106)
+PASS public/assets/avatars/avatar-01.png is a PNG
+PASS public/assets/avatars/avatar-01.png has alpha transparency
+PASS public/assets/avatars/avatar-02.png is a PNG
+PASS public/assets/avatars/avatar-02.png has alpha transparency
+PASS public/assets/avatars/avatar-03.png is a PNG
+PASS public/assets/avatars/avatar-03.png has alpha transparency
+PASS public/assets/avatars/avatar-04.png is a PNG
+PASS public/assets/avatars/avatar-04.png has alpha transparency
+PASS public/assets/avatars/avatar-05.png is a PNG
+PASS public/assets/avatars/avatar-05.png has alpha transparency
+PASS public/assets/avatars/avatar-06.png is a PNG
+PASS public/assets/avatars/avatar-06.png has alpha transparency
+PASS public/assets/avatars/avatar-07.png is a PNG
+PASS public/assets/avatars/avatar-07.png has alpha transparency
+PASS public/assets/avatars/avatar-08.png is a PNG
+PASS public/assets/avatars/avatar-08.png has alpha transparency
+PASS public/assets/avatars/avatar-default.png is a PNG
+PASS public/assets/avatars/avatar-default.png has alpha transparency
+PASS public/assets/brand/cenima-mark-128.png is a PNG
+PASS public/assets/brand/cenima-mark-128.png has alpha transparency
+PASS public/assets/brand/cenima-mark-16.png is a PNG
+PASS public/assets/brand/cenima-mark-16.png has alpha transparency
+PASS public/assets/brand/cenima-mark-192.png is a PNG
+PASS public/assets/brand/cenima-mark-192.png has alpha transparency
+PASS public/assets/brand/cenima-mark-256.png is a PNG
+PASS public/assets/brand/cenima-mark-256.png has alpha transparency
+PASS public/assets/brand/cenima-mark-32.png is a PNG
+PASS public/assets/brand/cenima-mark-32.png has alpha transparency
+PASS public/assets/brand/cenima-mark-48.png is a PNG
+PASS public/assets/brand/cenima-mark-48.png has alpha transparency
+PASS public/assets/brand/cenima-mark-512.png is a PNG
+PASS public/assets/brand/cenima-mark-512.png has alpha transparency
+PASS public/assets/brand/cenima-mark-64.png is a PNG
+PASS public/assets/brand/cenima-mark-64.png has alpha transparency
+PASS public/assets/brand/cenima-mark-96.png is a PNG
+PASS public/assets/brand/cenima-mark-96.png has alpha transparency
+PASS public/assets/brand/cenima-mark.png is a PNG
+PASS public/assets/brand/cenima-mark.png has alpha transparency
+PASS public/assets/brand/cenima-stacked.png is a PNG
+PASS public/assets/brand/cenima-stacked.png has alpha transparency
+PASS public/assets/brand/cenima-wordmark.png is a PNG
+PASS public/assets/brand/cenima-wordmark.png has alpha transparency
+PASS public/assets/brand/favicon-128.png is a PNG
+PASS public/assets/brand/favicon-128.png has alpha transparency
+PASS public/assets/brand/favicon-16.png is a PNG
+PASS public/assets/brand/favicon-16.png has alpha transparency
+PASS public/assets/brand/favicon-192.png is a PNG
+PASS public/assets/brand/favicon-192.png has alpha transparency
+PASS public/assets/brand/favicon-256.png is a PNG
+PASS public/assets/brand/favicon-256.png has alpha transparency
+PASS public/assets/brand/favicon-32.png is a PNG
+PASS public/assets/brand/favicon-32.png has alpha transparency
+PASS public/assets/brand/favicon-48.png is a PNG
+PASS public/assets/brand/favicon-48.png has alpha transparency
+PASS public/assets/brand/favicon-512.png is a PNG
+PASS public/assets/brand/favicon-512.png has alpha transparency
+PASS public/assets/brand/favicon-64.png is a PNG
+PASS public/assets/brand/favicon-64.png has alpha transparency
+PASS public/assets/decor/film-reel.png is a PNG
+PASS public/assets/decor/film-reel.png has alpha transparency
+PASS public/assets/decor/film-strip.png is a PNG
+PASS public/assets/decor/film-strip.png has alpha transparency
+PASS public/assets/decor/sparkle-large.png is a PNG
+PASS public/assets/decor/sparkle-large.png has alpha transparency
+PASS public/assets/decor/sparkle-small.png is a PNG
+PASS public/assets/decor/sparkle-small.png has alpha transparency
+PASS public/assets/features/auto-duck.png is a PNG
+PASS public/assets/features/auto-duck.png has alpha transparency
+PASS public/assets/features/continue-watching.png is a PNG
+PASS public/assets/features/continue-watching.png has alpha transparency
+PASS public/assets/features/countdown-curtain-left.png is a PNG
+PASS public/assets/features/countdown-curtain-left.png has alpha transparency
+PASS public/assets/features/countdown-curtain-right.png is a PNG
+PASS public/assets/features/countdown-curtain-right.png has alpha transparency
+PASS public/assets/features/countdown.png is a PNG
+PASS public/assets/features/countdown.png has alpha transparency
+PASS public/assets/features/movie-queue.png is a PNG
+PASS public/assets/features/movie-queue.png has alpha transparency
+PASS public/assets/features/person-volume.png is a PNG
+PASS public/assets/features/person-volume.png has alpha transparency
+PASS public/assets/features/subtitles-cc.png is a PNG
+PASS public/assets/features/subtitles-cc.png has alpha transparency
+PASS public/assets/icon-badges/chat.png is a PNG
+PASS public/assets/icon-badges/chat.png has alpha transparency
+PASS public/assets/icon-badges/fullscreen.png is a PNG
+PASS public/assets/icon-badges/fullscreen.png has alpha transparency
+PASS public/assets/icon-badges/microphone.png is a PNG
+PASS public/assets/icon-badges/microphone.png has alpha transparency
+PASS public/assets/icon-badges/pause.png is a PNG
+PASS public/assets/icon-badges/pause.png has alpha transparency
+PASS public/assets/icon-badges/play.png is a PNG
+PASS public/assets/icon-badges/play.png has alpha transparency
+PASS public/assets/icon-badges/settings.png is a PNG
+PASS public/assets/icon-badges/settings.png has alpha transparency
+PASS public/assets/icon-badges/stop.png is a PNG
+PASS public/assets/icon-badges/stop.png has alpha transparency
+PASS public/assets/icon-badges/users.png is a PNG
+PASS public/assets/icon-badges/users.png has alpha transparency
+PASS public/assets/icon-badges/volume.png is a PNG
+PASS public/assets/icon-badges/volume.png has alpha transparency
+PASS public/assets/icons/alert.png is a PNG
+PASS public/assets/icons/alert.png has alpha transparency
+PASS public/assets/icons/camera.png is a PNG
+PASS public/assets/icons/camera.png has alpha transparency
+PASS public/assets/icons/chat.png is a PNG
+PASS public/assets/icons/chat.png has alpha transparency
+PASS public/assets/icons/check.png is a PNG
+PASS public/assets/icons/check.png has alpha transparency
+PASS public/assets/icons/clock.png is a PNG
+PASS public/assets/icons/clock.png has alpha transparency
+PASS public/assets/icons/close.png is a PNG
+PASS public/assets/icons/close.png has alpha transparency
+PASS public/assets/icons/crown.png is a PNG
+PASS public/assets/icons/crown.png has alpha transparency
+PASS public/assets/icons/fullscreen.png is a PNG
+PASS public/assets/icons/fullscreen.png has alpha transparency
+PASS public/assets/icons/heart.png is a PNG
+PASS public/assets/icons/heart.png has alpha transparency
+PASS public/assets/icons/lock.png is a PNG
+PASS public/assets/icons/lock.png has alpha transparency
+PASS public/assets/icons/logout.png is a PNG
+PASS public/assets/icons/logout.png has alpha transparency
+PASS public/assets/icons/microphone-muted.png is a PNG
+PASS public/assets/icons/microphone-muted.png has alpha transparency
+PASS public/assets/icons/microphone.png is a PNG
+PASS public/assets/icons/microphone.png has alpha transparency
+PASS public/assets/icons/minus.png is a PNG
+PASS public/assets/icons/minus.png has alpha transparency
+PASS public/assets/icons/pause.png is a PNG
+PASS public/assets/icons/pause.png has alpha transparency
+PASS public/assets/icons/play.png is a PNG
+PASS public/assets/icons/play.png has alpha transparency
+PASS public/assets/icons/plus.png is a PNG
+PASS public/assets/icons/plus.png has alpha transparency
+PASS public/assets/icons/popcorn.png is a PNG
+PASS public/assets/icons/popcorn.png has alpha transparency
+PASS public/assets/icons/refresh.png is a PNG
+PASS public/assets/icons/refresh.png has alpha transparency
+PASS public/assets/icons/seat.png is a PNG
+PASS public/assets/icons/seat.png has alpha transparency
+PASS public/assets/icons/send.png is a PNG
+PASS public/assets/icons/send.png has alpha transparency
+PASS public/assets/icons/settings.png is a PNG
+PASS public/assets/icons/settings.png has alpha transparency
+PASS public/assets/icons/shield-check.png is a PNG
+PASS public/assets/icons/shield-check.png has alpha transparency
+PASS public/assets/icons/star.png is a PNG
+PASS public/assets/icons/star.png has alpha transparency
+PASS public/assets/icons/stop.png is a PNG
+PASS public/assets/icons/stop.png has alpha transparency
+PASS public/assets/icons/user-plus.png is a PNG
+PASS public/assets/icons/user-plus.png has alpha transparency
+PASS public/assets/icons/user.png is a PNG
+PASS public/assets/icons/user.png has alpha transparency
+PASS public/assets/icons/users.png is a PNG
+PASS public/assets/icons/users.png has alpha transparency
+PASS public/assets/icons/video.png is a PNG
+PASS public/assets/icons/video.png has alpha transparency
+PASS public/assets/icons/volume-muted.png is a PNG
+PASS public/assets/icons/volume-muted.png has alpha transparency
+PASS public/assets/icons/volume.png is a PNG
+PASS public/assets/icons/volume.png has alpha transparency
+PASS public/assets/icons/wifi-off.png is a PNG
+PASS public/assets/icons/wifi-off.png has alpha transparency
+PASS public/assets/icons/wifi.png is a PNG
+PASS public/assets/icons/wifi.png has alpha transparency
+PASS public/assets/reactions/clap.png is a PNG
+PASS public/assets/reactions/clap.png has alpha transparency
+PASS public/assets/reactions/fire.png is a PNG
+PASS public/assets/reactions/fire.png has alpha transparency
+PASS public/assets/reactions/heart-eyes.png is a PNG
+PASS public/assets/reactions/heart-eyes.png has alpha transparency
+PASS public/assets/reactions/laugh.png is a PNG
+PASS public/assets/reactions/laugh.png has alpha transparency
+PASS public/assets/reactions/love.png is a PNG
+PASS public/assets/reactions/love.png has alpha transparency
+PASS public/assets/reactions/party.png is a PNG
+PASS public/assets/reactions/party.png has alpha transparency
+PASS public/assets/reactions/popcorn.png is a PNG
+PASS public/assets/reactions/popcorn.png has alpha transparency
+PASS public/assets/reactions/thumbs-up.png is a PNG
+PASS public/assets/reactions/thumbs-up.png has alpha transparency
+PASS public/assets/states/connected-32.png is a PNG
+PASS public/assets/states/connected-32.png has alpha transparency
+PASS public/assets/states/connected-48.png is a PNG
+PASS public/assets/states/connected-48.png has alpha transparency
+PASS public/assets/states/connected-64.png is a PNG
+PASS public/assets/states/connected-64.png has alpha transparency
+PASS public/assets/states/connected-96.png is a PNG
+PASS public/assets/states/connected-96.png has alpha transparency
+PASS public/assets/states/connected.png is a PNG
+PASS public/assets/states/connected.png has alpha transparency
+PASS public/assets/states/offline-32.png is a PNG
+PASS public/assets/states/offline-32.png has alpha transparency
+PASS public/assets/states/offline-48.png is a PNG
+PASS public/assets/states/offline-48.png has alpha transparency
+PASS public/assets/states/offline-64.png is a PNG
+PASS public/assets/states/offline-64.png has alpha transparency
+PASS public/assets/states/offline-96.png is a PNG
+PASS public/assets/states/offline-96.png has alpha transparency
+PASS public/assets/states/offline.png is a PNG
+PASS public/assets/states/offline.png has alpha transparency
+PASS public/assets/states/reconnecting-32.png is a PNG
+PASS public/assets/states/reconnecting-32.png has alpha transparency
+PASS public/assets/states/reconnecting-48.png is a PNG
+PASS public/assets/states/reconnecting-48.png has alpha transparency
+PASS public/assets/states/reconnecting-64.png is a PNG
+PASS public/assets/states/reconnecting-64.png has alpha transparency
+PASS public/assets/states/reconnecting-96.png is a PNG
+PASS public/assets/states/reconnecting-96.png has alpha transparency
+PASS public/assets/states/reconnecting.png is a PNG
+PASS public/assets/states/reconnecting.png has alpha transparency
+PASS README.md included
+PASS DEPLOYMENT-CHECKLIST.md included
+PASS FEATURES.md included
+PASS NETWORK-FLOW.md included
+PASS QA-REPORT.md included
+PASS ASSET-LIBRARY.md included
+PASS .env.example included
+PASS render.yaml included
+PASS Dockerfile included
+PASS private owner route exists
+PASS owner API routes enforce owner sessions
+PASS health endpoint exists
+PASS media proxy signing secret is required
+PASS voice intent is restored after reconnect
+PASS current movie resume point is restored into history
+PASS owner-only queue controls exist
+PASS member page contains no queue controls
+PASS no XML files are included
+PASS member and owner page source contains no Urdu/Arabic script in UI copy
+PASS fallback avatar 1 exists
+PASS fallback avatar 2 exists
+PASS fallback avatar 3 exists
+PASS fallback avatar 4 exists
+PASS fallback avatar 5 exists
+PASS fallback avatar 6 exists
+PASS fallback avatar 7 exists
+PASS fallback avatar 8 exists
+PASS reaction asset laugh.png exists
+PASS reaction asset love.png exists
+PASS reaction asset popcorn.png exists
+PASS reaction asset clap.png exists
+PASS stream destination IP validation exists
+PASS SSRF IP classification 127.0.0.1
+PASS SSRF IP classification 10.0.0.5
+PASS SSRF IP classification 172.20.0.1
+PASS SSRF IP classification 192.168.1.1
+PASS SSRF IP classification 8.8.8.8
+PASS SSRF IP classification 2606:4700:4700::1111
+PASS SSRF IP classification ::
+PASS SSRF IP classification ::1
+PASS SSRF IP classification ::ffff:127.0.0.1
+PASS SSRF IP classification ::ffff:7f00:1
+PASS SSRF IP classification ::ffff:8.8.8.8
+PASS SSRF IP classification ::7f00:1
+PASS SSRF IP classification 2002:7f00:1::1
+PASS SSRF IP classification 64:ff9b::7f00:1
+PASS SSRF IP classification fd00::1
+PASS SSRF IP classification fe80::1
+
+Cenima static verification complete: 305 checks passed.

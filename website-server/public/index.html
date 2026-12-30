@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090912"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png"><link rel="apple-touch-icon" href="/assets/brand/favicon-192.png"><meta name="description" content="Cenima is a private desktop cinema for watching movies and chatting together."><title>Cenima — Private Cinema</title>
+<style>
+:root{color-scheme:dark;--bg:#090912;--panel:#141423;--panel2:#1c1b30;--line:#302b49;--gold:#f5bd58;--purple:#8d5cff;--text:#f7f4ff;--muted:#9d9ab2;--red:#ff6f83;--green:#52d6a0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#30204e 0,#151326 36%,#090912 76%);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;color:var(--text);font-weight:700}input{width:100%;height:48px;border:1px solid var(--line);border-radius:13px;background:#0c0c17;color:var(--text);padding:0 15px;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5bd5818}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1480px;margin:auto;padding:30px 42px}.top{height:64px;display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:13px;font-size:27px;font-weight:850;letter-spacing:-1px}.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#f8d17a,#c77c23);display:grid;place-items:center;color:#1a1024;font-size:22px;box-shadow:0 5px 25px #e5a43c44}.brand span{color:var(--gold)}.mark img{width:34px;height:34px;object-fit:contain}.status{color:var(--muted);font-size:13px}.status i{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:8px}
+.panel{background:linear-gradient(145deg,#1b1a2d,#12121f);border:1px solid #ffffff12;border-radius:23px;box-shadow:0 24px 70px #0005}.login{width:min(430px,100%);margin:8vh auto;padding:34px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.3px;color:var(--gold);font-weight:800}.login h1{font-size:32px;letter-spacing:-1px;margin:10px 0}.muted{color:var(--muted)}.field{display:grid;gap:8px;margin:19px 0}.field label{font-size:13px;color:#d5d0e5;font-weight:650}.primary{background:linear-gradient(120deg,#f7d17e,#d99032);color:#24172a;border-radius:13px;padding:0 22px;height:49px;box-shadow:0 7px 22px #d8903230}.primary:hover{filter:brightness(1.08)}.ghost{background:#27243b;border:1px solid #ffffff12;border-radius:12px;padding:0 16px;height:43px}.danger{background:#45202d;color:#ff9aab;border-radius:11px;padding:0 14px;height:38px}.error{color:#ff8d9e;min-height:20px;font-size:13px;margin-top:12px}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:25px;align-items:center;margin:5vh 0 28px}.hero h1{font-size:clamp(42px,5vw,70px);line-height:1.02;letter-spacing:-3px;margin:14px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{max-width:600px;color:var(--muted);font-size:17px;line-height:1.7}.hero-art{height:260px;border-radius:26px;border:1px solid #ffffff16;background:radial-gradient(circle at 50% 45%,#5b367c 0,#282044 40%,#131221 72%);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before{content:"";position:absolute;width:220px;height:220px;border:2px solid #f2b84f;border-radius:50%;box-shadow:0 0 45px #8f55ff;opacity:.7}.hero-art b{font-size:90px;color:var(--gold);text-shadow:0 10px 35px #f7b64c66;z-index:1}.hero-art img{width:min(250px,82%);max-height:210px;object-fit:contain;z-index:1;filter:drop-shadow(0 12px 28px #0008)}.hero-art small{position:absolute;bottom:22px;letter-spacing:4px;color:#c4b9d9;font-weight:700}.actions{display:flex;gap:12px;align-items:center;margin-top:25px}.room{display:grid;grid-template-columns:220px minmax(0,1fr) 320px;gap:17px;align-items:stretch}.seats,.chat,.player-card{padding:20px}.section-title{font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.sub{font-size:12px;color:var(--muted);font-weight:500}.seat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.seat{position:relative;height:90px;background:#211f35;border:1px solid #39334f;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.seat:hover{border-color:var(--gold);background:#302744}.seat.taken{background:#29243b;border-color:#73523b}.seat .avatar{width:32px;height:32px;border-radius:50%;background:#4a3a72;display:grid;place-items:center;color:#fff;font-weight:800}.seat small{font-size:11px;color:var(--muted);max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.screen{height:100%;min-height:390px;border-radius:17px;position:relative;overflow:hidden;background:linear-gradient(145deg,#17172a,#090a12);display:grid;place-items:center}.screen:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#5c3c70 0,transparent 50%),linear-gradient(180deg,transparent,#090912)}video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#05050a}.empty{text-align:center;z-index:1;padding:30px}.playmark{width:70px;height:70px;border-radius:50%;border:1px solid #e9b55a88;background:#211a39;color:var(--gold);font-size:26px;display:grid;place-items:center;margin:0 auto 16px}.empty h2{font-size:21px;margin:0 0 8px}.empty p{font-size:13px;color:var(--muted)}.toolbar{display:flex;align-items:center;gap:9px;margin-top:13px;flex-wrap:wrap}.tool{height:40px;min-width:42px;border-radius:11px;background:#28253d;padding:0 14px}.tool.on{background:var(--gold);color:#21172a}.spacer{flex:1}.reactions{display:flex;gap:7px;margin-bottom:15px}.react{height:40px;flex:1;border-radius:11px;background:#25223a;font-size:18px;display:grid;place-items:center}.react img{width:27px;height:27px;object-fit:contain}.messages{height:280px;overflow:auto;display:flex;flex-direction:column;gap:13px}.message{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.message b{display:block;color:var(--gold);font-size:11px;margin-bottom:2px}.send{display:flex;gap:7px;margin-top:12px}.send input{height:43px}.send button{width:48px;border-radius:12px;background:var(--gold);color:#21172a}.memberline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);margin-top:15px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.shade{position:fixed;inset:0;background:#03030ac9;backdrop-filter:blur(9px);display:grid;place-items:center;padding:20px;z-index:10}.dialog{width:min(420px,100%);padding:27px}.dialog h2{margin:8px 0;font-size:23px}.dialog p{color:var(--muted);line-height:1.55}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.hidden{display:none!important}.foot{padding:25px 0;color:#68647b;font-size:12px;text-align:center}
+@media(max-width:1100px){.room{grid-template-columns:180px minmax(0,1fr)}.chat{grid-column:1/-1}.messages{height:170px}.hero{grid-template-columns:1fr 280px}}
+
+
+/* Network recovery and desktop-only presentation */
+.network-overlay{position:fixed;inset:0;z-index:100;background:rgba(5,5,13,.88);backdrop-filter:blur(14px);display:grid;place-items:center;padding:24px;transition:opacity .25s ease}
+.network-card{width:min(460px,100%);padding:34px;border:1px solid #ffffff1b;border-radius:24px;background:linear-gradient(145deg,#211d36,#11111e);box-shadow:0 28px 90px #0009;text-align:center}
+.network-spinner{width:54px;height:54px;border:3px solid #ffffff20;border-top-color:var(--gold);border-right-color:var(--purple);border-radius:50%;margin:0 auto 22px;animation:spin .9s linear infinite}
+.network-overlay.offline .network-spinner{border-top-color:var(--red);border-right-color:#ffffff30}
+@keyframes spin{to{transform:rotate(360deg)}}
+.network-art{display:block;width:82px;height:82px;object-fit:contain;margin:0 auto 12px}.network-card h2{font-size:25px;margin:0 0 9px}.network-card p{color:var(--muted);line-height:1.6;margin:0}
+.toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translateX(-50%);padding:13px 20px;border:1px solid #ffffff20;border-radius:14px;background:#211d34;box-shadow:0 14px 40px #0008;color:var(--text);max-width:min(560px,90vw);text-align:center}
+.unmute{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:#21172a;padding:15px 22px;border-radius:14px}
+.desktop-only{display:none}
+@media(max-width:900px){.wrap{display:none!important}.desktop-only{position:fixed;inset:0;display:grid;place-items:center;padding:28px;text-align:center;background:radial-gradient(ellipse at 50% -15%,#30204e 0,#151326 36%,#090912 76%)}.desktop-only .panel{max-width:440px;padding:35px}.desktop-only h1{margin:12px 0}.desktop-only p{color:var(--muted);line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.network-spinner{animation:none}.network-overlay{transition:none}}
+.screen{height:auto;min-height:270px;aspect-ratio:16/9}.screen:before{pointer-events:none}.player-card{min-width:0}.screen .yt-mount{display:none;position:absolute;inset:0;width:100%;height:100%;min-width:200px;min-height:200px;background:#05050a;z-index:2}.screen .yt-mount.active{display:block}.screen .yt-mount iframe{width:100%!important;height:100%!important;border:0}.screen.youtube-active:before{display:none}.screen.youtube-active{background:#05050a}.screen video.hidden{display:none!important}#startYoutube{margin-top:10px}.youtube-note{font-size:12px;color:var(--muted);margin-top:4px}
+.seat{border-radius:24px 24px 10px 10px;border-bottom-width:5px}.seat-volume-icon{position:absolute;right:8px;top:8px;width:15px;height:15px;object-fit:contain;opacity:.82}.seat.taken{box-shadow:0 0 16px #f5bd5830}.seat.speaking{border-color:var(--green);box-shadow:0 0 18px var(--green)}.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+#vol{width:110px;height:40px;padding:0;accent-color:var(--gold)}
+.feature-tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:0 12px}
+.feature-tool img{width:19px;height:19px;object-fit:contain;flex:0 0 19px}
+.feature-tool span{font-size:12px}
+.duck-status{display:none;align-items:center;gap:7px;padding:7px 11px;border:1px solid #52d6a044;border-radius:11px;background:#173b3440;color:#9ce8cb;font-size:11px;white-space:nowrap}
+.duck-status img{width:20px;height:20px;object-fit:contain}
+.duck-status.active{display:inline-flex}
+.mini{position:fixed;left:16px;bottom:16px;z-index:20;padding:15px;width:260px;border:1px solid #f5bd5870;box-shadow:0 18px 55px #000b}.seats{position:relative}.mini.mini-in-panel{position:absolute;left:8px;right:8px;bottom:8px;width:auto;z-index:5;box-shadow:0 12px 32px #0009}
+.mini-heading{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750;margin-bottom:13px}
+.mini-heading img{width:30px;height:30px;object-fit:contain}
+.mini input[type=range]{height:30px;padding:0;accent-color:var(--gold)}
+.volume-value{display:block;text-align:right;font-size:12px;color:var(--gold);font-weight:800;margin:2px 0 10px}
+.fly{position:absolute;z-index:7;width:58px;height:58px;object-fit:contain;pointer-events:none;animation:float-reaction 2.4s ease-out forwards;filter:drop-shadow(0 5px 12px #0008)}
+@keyframes float-reaction{0%{transform:translateY(15px) scale(.55);opacity:0}12%{opacity:1}100%{transform:translateY(-220px) rotate(12deg) scale(1.08);opacity:0}}
+.count{position:absolute;inset:0;z-index:6;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:#09091226}
+.count .curtain-panel{position:absolute;top:0;width:51%;height:100%;object-fit:fill;filter:drop-shadow(0 0 18px #0009);transition:transform 1.05s cubic-bezier(.7,0,.2,1)}
+.count .curtain-left{left:0}.count .curtain-right{right:0}
+.count b{position:relative;z-index:2;display:grid;place-items:center;width:clamp(76px,9vw,124px);aspect-ratio:1;border:3px solid var(--gold);border-radius:50%;background:radial-gradient(circle,#30204e,#090912);font:900 clamp(58px,8vw,92px) Georgia,serif;color:#ffe3a2;text-shadow:0 0 35px #f5bd5888;box-shadow:0 0 45px #8d5cff88}
+.count.open .curtain-left{transform:translateX(-105%)}.count.open .curtain-right{transform:translateX(105%)}.count.open b{opacity:0;transition:opacity .2s}
+.screen:fullscreen{aspect-ratio:auto;border-radius:0}
+
+</style></head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark"><img src="/assets/brand/cenima-mark-48.png" alt=""></div>Cenima</div><div class="status" id="connection"><i></i>Secure private cinema</div></header>
+<section id="landing">
+<div class="hero"><div><div class="eyebrow">Your private movie room</div><h1>Big screen.<br><em>Closer together.</em></h1><p>Sign in to your private Cenima room and enjoy movies, live reactions, and conversations with your people.</p><div class="actions"><button class="primary" id="enter">Enter your room&nbsp; →</button><span class="muted">Up to 8 members</span></div></div><div class="hero-art"><img src="/assets/brand/cenima-stacked.png" alt="Cenima"/><small>WATCH TOGETHER</small></div></div>
+</section>
+<section id="login" class="panel login hidden"><div class="eyebrow">Private access</div><h1>Welcome to Cenima</h1><p class="muted">Sign in with the member credentials provided by your room owner.</p><form id="loginForm"><div class="field"><label for="memberName">Member name</label><input id="memberName" autocomplete="username" maxlength="20" required placeholder="Enter your name"></div><div class="field"><label for="memberPassword">Password</label><input id="memberPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></div><button class="primary" style="width:100%">Sign in securely</button><div id="loginError" class="error" role="alert"></div></form><button class="ghost" id="backHome">Back</button></section>
+<section id="room" class="hidden">
+<div class="section-title" style="margin:0 0 14px"><span>Private cinema room</span><span class="sub" id="memberCount">0 / 8 members online</span></div>
+<div class="room">
+<aside class="panel seats"><div class="section-title">Your people <span class="sub">8 seats</span></div><div class="seat-grid" id="seatGrid"></div><div class="memberline"><span class="dot"></span><span id="seatHint">Choose an available seat to join.</span></div></aside>
+<main class="panel player-card"><div class="screen"><div class="empty" id="empty"><div class="playmark">▶</div><h2>Your cinema is ready</h2><p>The owner will start the movie for everyone.</p></div><video id="movie" playsinline disablepictureinpicture disableremoteplayback></video><div id="youtubeMount" class="yt-mount hidden"></div><button id="unmuteMovie" class="unmute hidden">Click to start the movie</button></div><div class="toolbar"><button class="tool feature-tool" id="mic"><img src="/assets/icons/microphone-muted.png" alt=""><span>Microphone off</span></button><button class="tool feature-tool" id="sound"><img src="/assets/icons/volume.png" alt=""><span>Voice audio on</span></button><button class="tool feature-tool" id="full"><img src="/assets/icons/fullscreen.png" alt=""><span>Fullscreen</span></button><span class="spacer"></span><button class="tool feature-tool" id="leave"><img src="/assets/icons/logout.png" alt=""><span>Leave room</span></button></div><button id="startYoutube" class="primary hidden" type="button">Start synchronized YouTube playback</button><div class="memberline"><span class="dot"></span><span id="playStatus">Waiting for the movie to start</span></div><div id="youtubeNote" class="youtube-note hidden">YouTube player controls and captions are provided by YouTube. Shared playback commands come from the room owner.</div></main>
+<aside class="panel chat"><div class="section-title">Live chat <span class="sub">Room messages</span></div><div class="reactions"><button class="react" data-react="0" aria-label="Laugh reaction" title="Laugh"><img src="/assets/reactions/laugh.png" alt="😂"></button><button class="react" data-react="1" aria-label="Love reaction" title="Love"><img src="/assets/reactions/love.png" alt="❤️"></button><button class="react" data-react="2" aria-label="Popcorn reaction" title="Popcorn"><img src="/assets/reactions/popcorn.png" alt="🍿"></button><button class="react" data-react="3" aria-label="Clap reaction" title="Clap"><img src="/assets/reactions/clap.png" alt="👏"></button></div><div class="messages" id="messages"></div><form id="sendForm" class="send"><input id="messageInput" maxlength="300" placeholder="Write a message…" autocomplete="off"><button aria-label="Send message">➤</button></form></aside>
+</div></section>
+<div class="foot">Cenima · A private place to watch together</div>
+</div>
+<div class="shade hidden" id="seatDialog"><div class="panel dialog"><div class="eyebrow">Choose your place</div><h2>Join this seat?</h2><p id="seatText">Your seat will be visible to everyone in the room.</p><div class="dialog-actions"><button class="ghost" data-close="seatDialog">Cancel</button><button class="primary" id="confirmSeat">Join seat</button></div></div></div>
+<div class="shade hidden" id="leaveDialog"><div class="panel dialog"><div class="eyebrow">Leave Cenima</div><h2>Leave the room?</h2><p>The movie will continue for everyone else.</p><div class="dialog-actions"><button class="ghost" data-close="leaveDialog">Stay here</button><button class="primary" id="confirmLeave">Leave room</button></div></div></div>
+<div class="shade hidden" id="micDialog"><div class="panel dialog"><div class="eyebrow">Microphone access</div><h2>Allow your microphone?</h2><p>Your microphone is used only for live room voice chat. Cenima does not record voice.</p><div class="dialog-actions"><button class="ghost" data-close="micDialog">Not now</button><button class="primary" id="allowMic">Allow microphone</button></div></div></div>
+<div class="network-overlay hidden" id="networkOverlay" role="alertdialog" aria-live="assertive" aria-label="Connection status"><div class="network-card"><img id="networkStateArt" class="network-art" src="/assets/states/reconnecting.png" alt=""><div class="network-spinner"></div><h2 id="networkTitle">Reconnecting to Cenima</h2><p id="networkMessage">Your room is being restored. Your seat and movie position will be synchronized automatically.</p></div></div>
+<div class="desktop-only"><div class="panel"><div class="eyebrow">Cenima Desktop</div><h1>Designed for desktop</h1><p>Open Cenima on a PC or laptop for the full cinema experience.</p></div></div>
+<div class="network-overlay hidden" id="removedPage" role="alertdialog" style="background:#090912"><div class="network-card"><div style="font-size:52px">🎟️</div><h2>You are removed from this cinema</h2><p>The owner removed your account.</p><button class="primary" id="removedOk" style="margin-top:18px">Go to login</button></div></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/vendor/hls.min.js"></script><script src="/assets/js/cenima-youtube.js"></script><script>
+'use strict';
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('cenima-member-token') || null;
+let me = null;
+try { me = JSON.parse(sessionStorage.getItem('cenima-member') || 'null'); } catch { me = null; }
+let socket = null, members = [], chosenSeat = 0, localStream = null, peers = new Map();
+let micMuted = true, voiceMuted = false, voiceJoined = false, voiceWanted = false, iceConfig = [];
+let movieState = null, loadedMovieUrl = null, hls = null, toastTimer = null;
+let stateReady = false, movieReady = false, socketConnected = false, wasConnected = false;
+let remoteAudio = new Map(), pendingIce = new Map();
+let intentionalDisconnect = false;
+let youtubePlayer = null, loadedMovieType = null;
+window.cenimaMovieAudio = { volume: 1, muted: false, ducking: false };
+
+function show(id) { $(id).classList.remove('hidden'); }
+function hide(id) { $(id).classList.add('hidden'); }
+function toast(message) {
+  if (movieState?.type === 'youtube') { $('playStatus').textContent = message; return; }
+  $('toast').textContent = message;
+  show('toast');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => hide('toast'), 3200);
+}
+function showNetwork(mode) {
+  if (movieState?.type === 'youtube') {
+    hide('networkOverlay');
+    $('connection').textContent = mode === 'offline' ? 'Internet connection lost · YouTube may buffer' : 'Reconnecting · YouTube player remains visible';
+    $('playStatus').textContent = mode === 'offline' ? 'Connection lost. The YouTube player may continue while buffered; Cenima will synchronize when reconnected.' : 'Reconnecting to Cenima. The YouTube player remains available.';
+    return;
+  }
+  const offline = mode === 'offline';
+  $('networkOverlay').classList.toggle('offline', offline);
+  $('networkStateArt').src = offline ? '/assets/states/offline.png' : '/assets/states/reconnecting.png';
+  $('networkTitle').textContent = offline ? 'You are offline' : 'Reconnecting to Cenima';
+  $('networkMessage').textContent = offline
+    ? 'Your internet connection was interrupted. Cenima will reconnect automatically when your connection returns.'
+    : 'Your room is being restored. Your seat, chat, and movie position will synchronize automatically.';
+  show('networkOverlay');
+  $('connection').textContent = offline ? 'Internet connection lost' : 'Reconnecting…';
+}
+function updateConnection() {
+  if (movieState?.type === 'youtube') {
+    hide('networkOverlay');
+    $('connection').textContent = !navigator.onLine ? 'Internet connection lost · YouTube may buffer' : socketConnected ? 'Connected securely' : 'Reconnecting · YouTube player remains visible';
+    return;
+  }
+  if (!navigator.onLine) { showNetwork('offline'); return; }
+  if (token && (!socketConnected || !stateReady || !movieReady)) { showNetwork('reconnecting'); return; }
+  hide('networkOverlay');
+  if (socketConnected) {
+    $('connection').innerHTML = '<i></i>Connected securely';
+    if (wasConnected) toast('Connection restored. Your room is up to date.');
+    wasConnected = true;
+  } else {
+    $('connection').innerHTML = '<i></i>Secure private cinema';
+  }
+}
+window.addEventListener('offline', () => {
+  socketConnected = false; stateReady = false; movieReady = false;
+  if (movieState?.type !== 'youtube') {
+    $('movie').pause(); hls?.destroy(); hls = null; loadedMovieUrl = null;
+  }
+  socket?.disconnect(); showNetwork('offline');
+});
+window.addEventListener('online', () => {
+  if (token) {
+    showNetwork('reconnecting');
+    if (socket) socket.connect(); else connect();
+  } else updateConnection();
+});
+
+async function api(path, body, method = 'POST') {
+  if (!navigator.onLine) throw new Error('You are offline. Check your internet connection and try again.');
+  let response;
+  try {
+    response = await fetch(path, {
+      method,
+      headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(15000)
+    });
+  } catch (error) {
+    if (error.name === 'TimeoutError') throw new Error('The server is taking too long to respond. Please try again.');
+    throw new Error('Could not reach the Cenima server. Check your connection and try again.');
+  }
+  let data = {};
+  try { data = await response.json(); } catch { throw new Error('The server returned an unreadable response.'); }
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+  return data;
+}
+
+$('enter').onclick = () => { hide('landing'); show('login'); };
+$('backHome').onclick = () => { hide('login'); show('landing'); };
+$('loginForm').onsubmit = async event => {
+  event.preventDefault();
+  $('loginError').textContent = '';
+  const submit = $('loginForm').querySelector('button[type="submit"]') || $('loginForm').querySelector('button');
+  submit.disabled = true;
+  try {
+    const data = await api('/api/login', { name: $('memberName').value.trim(), password: $('memberPassword').value });
+    token = data.token;
+    me = data.me;
+    intentionalDisconnect = false;
+    sessionStorage.setItem('cenima-member-token', token);
+    sessionStorage.setItem('cenima-member', JSON.stringify(me));
+    hide('landing'); hide('login'); show('room');
+    connect();
+  } catch (error) {
+    $('loginError').textContent = error.message;
+  } finally { submit.disabled = false; }
+};
+
+function connect() {
+  if (!token) return;
+  if (socket) socket.disconnect();
+  stateReady = false; movieReady = false; socketConnected = false;
+  if (!navigator.onLine) showNetwork('offline'); else showNetwork('reconnecting');
+  socket = io({
+    auth: { token },
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 800,
+    reconnectionDelayMax: 10000,
+    timeout: 12000
+  });
+  socket.on('connect', () => {
+    socketConnected = true;
+    stateReady = false; movieReady = false;
+    updateConnection();
+    if (voiceWanted && !voiceJoined) joinVoice(!!localStream && !micMuted);
+  });
+  socket.on('disconnect', reason => {
+    socketConnected = false;
+    stateReady = false; movieReady = false;
+    loadedMovieUrl = null; hls?.destroy(); hls = null;
+    cleanupVoice(false, true);
+    if (movieState?.type !== 'youtube') $('movie').pause();
+    if (reason === 'io server disconnect') {
+      if (!intentionalDisconnect) clearSession('Your session has ended. Please sign in again.');
+      return;
+    }
+    if (reason === 'io client disconnect') return;
+    showNetwork(navigator.onLine ? 'reconnecting' : 'offline');
+  });
+  socket.on('connect_error', error => {
+    if (error.message === 'unauthorized') {
+      clearSession('Your session expired. Please sign in again.');
+    } else if (!navigator.onLine) showNetwork('offline');
+    else showNetwork('reconnecting');
+  });
+  socket.on('state', state => {
+    members = state.members || [];
+    renderSeats();
+    $('memberCount').textContent = `${state.online} / 8 members online`;
+    stateReady = true;
+    updateConnection();
+  });
+  socket.on('movie', onMovie);
+  socket.on('joined', name => toast(`${name} joined the room.`));
+  socket.on('chat', renderChat);
+  socket.on('reactions', counts => document.querySelectorAll('[data-react]').forEach((button, index) => {
+    button.title = `${counts[index] || 0} reactions`;
+  }));
+  socket.on('voice:mute', () => {
+    setMic(false);
+    toast('The room owner muted your microphone.');
+  });
+  socket.on('voice:signal', handleSignal);
+  socket.on('voice:gone', id => closePeer(id));
+}
+
+function clearSession(message) {
+  intentionalDisconnect = true;
+  cleanupVoice(false);
+  socket?.disconnect(); socket = null; token = null; me = null;
+  sessionStorage.removeItem('cenima-member-token');
+  sessionStorage.removeItem('cenima-member');
+  hide('room'); hide('networkOverlay'); hide('landing'); show('login');
+  $('loginError').textContent = message;
+}
+
+function renderSeats() {
+  const grid = $('seatGrid');
+  grid.replaceChildren();
+  for (let number = 1; number <= 8; number += 1) {
+    const member = members.find(item => item.seat === number);
+    const button = document.createElement('button');
+    button.className = `seat${member ? ' taken' : ''}`;
+    if (member) {
+      const avatar = document.createElement('span'); avatar.className = 'avatar';
+      avatar.textContent = member.name.charAt(0).toUpperCase();
+      const name = document.createElement('small');
+      name.textContent = `${member.name}${member.micOn ? ' · Mic on' : ''}`;
+      button.append(avatar, name);
+      button.disabled = true;
+    } else {
+      const avatar = document.createElement('span'); avatar.className = 'avatar'; avatar.textContent = '+';
+      const label = document.createElement('small'); label.textContent = 'Open seat';
+      button.append(avatar, label);
+      button.disabled = !socket?.connected;
+      button.onclick = () => {
+        chosenSeat = number;
+        $('seatText').textContent = `Seat ${number} will be assigned to your account.`;
+        show('seatDialog');
+      };
+    }
+    grid.append(button);
+  }
+  const own = members.find(item => item.id === me?.id);
+  $('seatHint').textContent = own?.seat ? `You are seated in place ${own.seat}.` : 'Choose an available seat to join.';
+}
+
+$('confirmSeat').onclick = () => {
+  if (!socket?.connected) return toast('You are not connected to the room.');
+  $('confirmSeat').disabled = true;
+  socket.emit('seat:take', chosenSeat, result => {
+    $('confirmSeat').disabled = false;
+    if (result?.ok) {
+      hide('seatDialog'); toast(`Seat ${chosenSeat} is yours.`);
+      if (voiceWanted && !voiceJoined) joinVoice(!!localStream && !micMuted);
+    }
+    else toast(result?.error || 'That seat is no longer available. Please choose another.');
+  });
+};
+
+function destroyYoutubePlayer() {
+  youtubePlayer?.destroy(); youtubePlayer = null;
+  $('youtubeMount').replaceChildren();
+  $('youtubeMount').classList.add('hidden');
+  $('startYoutube').classList.add('hidden');
+  $('youtubeNote').classList.add('hidden');
+  $('movie').parentElement.classList.remove('youtube-active');
+}
+function createYoutubePlayer(next) {
+  const mount = $('youtubeMount');
+  mount.classList.remove('hidden'); mount.classList.add('active');
+  youtubePlayer = new CenimaYouTube.Player(mount, {
+    onReady: () => {
+      if (movieState?.type === 'youtube') youtubePlayer?.sync(movieState);
+      const a = window.cenimaMovieAudio;
+      youtubePlayer?.setLocalAudio(a.volume, a.muted, a.ducking);
+    },
+    onError: message => { $('playStatus').textContent = message; $('startYoutube').classList.add('hidden'); toast(message); },
+    onAutoplayBlocked: () => {
+      if (movieState?.playing && !movieState?.stopped) {
+        $('startYoutube').classList.remove('hidden');
+        $('playStatus').textContent = 'YouTube needs a playback tap on this device.';
+      } else {
+        $('startYoutube').classList.add('hidden');
+        $('playStatus').textContent = 'Waiting for the owner to start YouTube playback.';
+      }
+    },
+    onRateUnavailable: rate => { if (rate === 2) toast('2x playback is not available for this YouTube video.'); }
+  }, { controls: false, disablekb: true, fullscreen: false });
+  youtubePlayer.sync(next);
+}
+function onMovie(next) {
+  movieState = { ...next };
+  movieReady = true;
+  const video = $('movie');
+  if (!next.url) {
+    destroyYoutubePlayer();
+    $('empty').classList.remove('hidden');
+    $('playStatus').textContent = 'Waiting for the owner to start a movie.';
+    $('unmuteMovie').classList.add('hidden');
+    hls?.destroy(); hls = null; loadedMovieUrl = null; loadedMovieType = null;
+    video.pause(); video.removeAttribute('src'); video.load(); video.classList.remove('hidden');
+    updateConnection();
+    return;
+  }
+  $('empty').classList.add('hidden');
+  if (next.type === 'youtube') {
+    if (!next.playing || next.stopped) $('startYoutube').classList.add('hidden');
+    $('unmuteMovie').classList.add('hidden');
+    hls?.destroy(); hls = null;
+    video.pause(); video.removeAttribute('src'); video.load(); video.classList.add('hidden');
+    video.parentElement.classList.add('youtube-active');
+    $('youtubeNote').classList.remove('hidden');
+    if (!youtubePlayer || loadedMovieType !== 'youtube' || loadedMovieUrl !== next.url) {
+      destroyYoutubePlayer();
+      loadedMovieUrl = next.url; loadedMovieType = 'youtube';
+      createYoutubePlayer(next);
+    } else {
+      $('youtubeMount').classList.remove('hidden'); $('youtubeMount').classList.add('active');
+      youtubePlayer.sync(next);
+    }
+    const a = window.cenimaMovieAudio;
+    youtubePlayer?.setLocalAudio(a.volume, a.muted, a.ducking);
+    $('playStatus').textContent = next.countdown > 0
+      ? `YouTube starts in ${Math.ceil(next.countdown / 1000)} seconds.`
+      : next.playing ? 'Synchronized YouTube playback.' : 'The owner has paused YouTube playback.';
+    updateConnection();
+    return;
+  }
+  if (loadedMovieType === 'youtube' || youtubePlayer) destroyYoutubePlayer();
+  video.parentElement.classList.remove('youtube-active');
+  video.classList.remove('hidden');
+  loadedMovieType = next.type || 'mp4';
+  if (next.url !== loadedMovieUrl) {
+    loadedMovieUrl = next.url;
+    hls?.destroy(); hls = null;
+    video.pause();
+    if ((next.type === 'hls' || /\.m3u8(?:\?|$)/i.test(next.url)) && window.Hls && Hls.isSupported()) {
+      hls = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
+      hls.loadSource(next.url); hls.attachMedia(video);
+      hls.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal) toast('The movie stream could not be loaded. Check the source URL.'); });
+    } else { video.src = next.url; video.load(); }
+  }
+  if (Number.isFinite(next.position) && video.readyState > 0 && Math.abs(video.currentTime - next.position) > 2) {
+    try { video.currentTime = next.position; } catch { /* The stream may not be seekable yet. */ }
+  }
+  video.playbackRate = next.rate || 1;
+  $('playStatus').textContent = next.countdown > 0 ? `Movie starts in ${Math.ceil(next.countdown / 1000)} seconds.` : next.playing ? 'Live movie playback.' : 'The owner has paused the movie.';
+  if (next.playing) {
+    if (navigator.onLine && socket?.connected) video.play().then(() => hide('unmuteMovie')).catch(() => show('unmuteMovie'));
+  } else video.pause();
+  updateConnection();
+}
+$('movie').addEventListener('error', () => {
+  if (movieState?.url && movieState?.type !== 'youtube' && navigator.onLine) toast('The movie stream failed. The owner may need to check the direct MP4 or HLS URL.');
+});
+$('movie').addEventListener('loadedmetadata', () => {
+  if (Number.isFinite(movieState?.position) && Math.abs($('movie').currentTime - movieState.position) > 2) {
+    try { $('movie').currentTime = movieState.position; } catch { /* The media source may not support seeking yet. */ }
+  }
+  if (movieState?.playing && socket?.connected && navigator.onLine) $('movie').play().then(() => hide('unmuteMovie')).catch(() => show('unmuteMovie'));
+});
+
+function renderChat(messages) {
+  const list = $('messages'); list.replaceChildren();
+  for (const message of messages) {
+    const row = document.createElement('div'); row.className = 'message';
+    const name = document.createElement('b'); name.textContent = message.name;
+    const text = document.createElement('span'); text.textContent = message.text;
+    row.append(name, text); list.append(row);
+  }
+  list.scrollTop = list.scrollHeight;
+}
+$('sendForm').onsubmit = event => {
+  event.preventDefault();
+  const value = $('messageInput').value.trim();
+  if (!value) return;
+  if (!socket?.connected) return toast('Chat is unavailable while reconnecting.');
+  socket.emit('chat:send', value, result => {
+    if (result?.ok) $('messageInput').value = '';
+    else toast(result?.error || 'Your message could not be sent.');
+  });
+};
+document.querySelectorAll('[data-react]').forEach(button => button.onclick = () => {
+  if (!socket?.connected) return toast('Reactions are unavailable while reconnecting.');
+  socket.emit('react', Number(button.dataset.react));
+});
+
+$('leave').onclick = () => show('leaveDialog');
+$('confirmLeave').onclick = async () => {
+  hide('leaveDialog');
+  intentionalDisconnect = true;
+  cleanupVoice(false);
+  try { await api('/api/logout', undefined, 'POST'); } catch { /* Local credentials are cleared even when offline. */ }
+  socket?.disconnect(); socket = null;
+  token = null; me = null;
+  sessionStorage.removeItem('cenima-member-token');
+  sessionStorage.removeItem('cenima-member');
+  hide('room'); hide('login'); show('landing');
+  toast('You have left the room.');
+};
+
+$('mic').onclick = () => {
+  if (localStream) setMic(micMuted);
+  else show('micDialog');
+};
+$('allowMic').onclick = async () => {
+  hide('micDialog');
+  if (!members.some(member => member.id === me?.id && member.seat)) { toast('Choose a seat before enabling voice chat.'); return; }
+  voiceWanted = true;
+  try {
+    if (localStream) { await joinVoice(true); setMic(true); return; }
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    micMuted = false;
+    await joinVoice(true);
+    updateMic();
+  } catch (error) {
+    localStream?.getTracks().forEach(track => track.stop()); localStream = null;
+    micMuted = true;
+    await joinVoice(false);
+    updateMic();
+    toast('Microphone permission was not granted. You joined in listen-only mode.');
+  }
+};
+async function joinVoice(withMicrophone) {
+  if (!socket?.connected) return toast('Voice chat will start after the connection is restored.');
+  if (voiceJoined) {
+    socket.emit('voice:leave');
+    // Keep an already granted microphone stream while rebuilding peer connections.
+    cleanupVoice(false, true);
+  }
+  socket.emit('voice:join', async result => {
+    if (!result) return toast('Voice chat is not available until you take a seat.');
+    try {
+      iceConfig = result.ice || [];
+      voiceJoined = true;
+      for (const peerId of result.peers || []) await createPeer(peerId, true);
+      socket.emit('voice:mic', !!withMicrophone && !micMuted);
+    } catch (error) {
+      console.error('Voice setup failed:', error);
+      cleanupVoice(false, true);
+      toast('Voice chat could not connect. Please try again.');
+    }
+  });
+}
+function setMic(enabled) {
+  micMuted = !enabled;
+  if (localStream) localStream.getAudioTracks().forEach(track => { track.enabled = enabled; });
+  if (voiceJoined) socket?.emit('voice:mic', enabled);
+  updateMic();
+}
+function updateMic() {
+  $('mic').querySelector('span').textContent = micMuted ? 'Microphone off' : 'Microphone on';
+  $('mic').querySelector('img').src = micMuted ? '/assets/icons/microphone-muted.png' : '/assets/icons/microphone.png';
+  $('mic').classList.toggle('on', !micMuted);
+}
+$('sound').onclick = () => {
+  voiceMuted = !voiceMuted;
+  $('sound').querySelector('span').textContent = voiceMuted ? 'Voice audio muted' : 'Voice audio on';
+  $('sound').querySelector('img').src = voiceMuted ? '/assets/icons/volume-muted.png' : '/assets/icons/volume.png';
+  $('sound').classList.toggle('on', !voiceMuted);
+  for (const audio of remoteAudio.values()) audio.muted = voiceMuted;
+};
+async function createPeer(id, createOffer) {
+  if (peers.has(id)) return peers.get(id);
+  const pc = new RTCPeerConnection({ iceServers: iceConfig });
+  const audio = document.createElement('audio');
+  audio.autoplay = true; audio.playsInline = true; audio.muted = voiceMuted;
+  document.body.append(audio); remoteAudio.set(id, audio);
+  peers.set(id, pc);
+  pendingIce.set(id, []);
+  if (localStream) localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+  else pc.addTransceiver('audio', { direction: 'recvonly' });
+  pc.onicecandidate = event => {
+    if (event.candidate && socket?.connected) socket.emit('voice:signal', { to: id, data: { candidate: event.candidate } });
+  };
+  pc.ontrack = event => {
+    audio.srcObject = event.streams[0];
+    audio.play().catch(() => toast('Click the page once to enable voice audio.'));
+  };
+  pc.onconnectionstatechange = () => {
+    if (['failed', 'closed'].includes(pc.connectionState)) closePeer(id);
+  };
+  if (createOffer) {
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    socket.emit('voice:signal', { to: id, data: { description: pc.localDescription } });
+  }
+  return pc;
+}
+async function handleSignal(message) {
+  if (!voiceJoined || !message?.from || !message?.data) return;
+  try {
+    const pc = await createPeer(message.from, false);
+    const data = message.data;
+    if (data.description) {
+      await pc.setRemoteDescription(data.description);
+      for (const candidate of pendingIce.get(message.from) || []) await pc.addIceCandidate(candidate);
+      pendingIce.set(message.from, []);
+      if (data.description.type === 'offer') {
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        socket.emit('voice:signal', { to: message.from, data: { description: pc.localDescription } });
+      }
+    } else if (data.candidate) {
+      if (pc.remoteDescription) await pc.addIceCandidate(data.candidate);
+      else pendingIce.get(message.from)?.push(data.candidate);
+    }
+  } catch (error) { console.error('Voice connection error:', error); toast('A voice connection could not be established.'); }
+}
+function closePeer(id) {
+  const pc = peers.get(id); if (pc) pc.close();
+  meters.delete(id);
+  peers.delete(id);
+  pendingIce.delete(id);
+  const audio = remoteAudio.get(id); audio?.remove(); remoteAudio.delete(id);
+}
+function cleanupVoice(notifyServer, preserveStream = false) {
+  if (notifyServer && voiceJoined && socket?.connected) socket.emit('voice:leave');
+  voiceJoined = false;
+  for (const id of [...peers.keys()]) closePeer(id);
+  if (!preserveStream) {
+    voiceWanted = false;
+    localStream?.getTracks().forEach(track => track.stop());
+    localStream = null; micMuted = true; updateMic();
+    if (ac) { ac.close().catch(() => {}); ac = null; }
+  }
+  meters.clear();
+}
+
+$('full').onclick = () => {
+  const video = $('movie');
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  else (video.requestFullscreen || video.webkitRequestFullscreen)?.call(video);
+};
+$('unmuteMovie').onclick = () => {
+  hide('unmuteMovie');
+  $('movie').play().catch(() => toast('Playback is still blocked by your browser.'));
+};
+$('startYoutube').onclick = () => {
+  if (!movieState?.playing || movieState?.stopped) { $('startYoutube').classList.add('hidden'); toast('Only the owner can start playback.'); return; }
+  if (youtubePlayer?.playFromGesture()) { $('startYoutube').classList.add('hidden'); toast('Joining the live YouTube position.'); }
+  else toast('The YouTube player is still loading. Try again in a moment.');
+};
+document.querySelectorAll('[data-close]').forEach(button => button.onclick = () => hide(button.dataset.close));
+
+if (token && me) {
+  hide('landing'); hide('login'); show('room');
+  connect();
+} else {
+  sessionStorage.removeItem('cenima-member-token');
+  sessionStorage.removeItem('cenima-member');
+}
+updateConnection();
+</script><script>
+'use strict';
+const video=$('movie'),screenBox=video.parentElement,vols={},meters=new Map(),audioState=window.cenimaMovieAudio;
+let base=1,ac=null,cues=true,subId=null,track=null,quietAt=0,movieMuted=false;
+const make=(tag,props,parent)=>{const e=Object.assign(document.createElement(tag),props);parent?.append(e);return e;};
+const bar=document.querySelector('.toolbar'),before=$('leave').previousElementSibling;
+const mute=make('button',{className:'tool feature-tool'}),muteIcon=make('img',{src:'/assets/icons/volume.png',alt:''},mute),muteLabel=make('span',{textContent:'Movie audio'},mute),vol=make('input',{id:'vol',type:'range',min:0,max:1,step:.05,value:1,ariaLabel:'Movie volume'}),cc=make('button',{className:'tool feature-tool on'}),ccIcon=make('img',{src:'/assets/features/subtitles-cc.png',alt:''},cc),ccLabel=make('span',{textContent:'Subtitles'},cc),photo=make('button',{className:'tool feature-tool'}),photoIcon=make('img',{src:'/assets/icons/camera.png',alt:''},photo),photoLabel=make('span',{textContent:'Photo'},photo),file=make('input',{type:'file',accept:'image/*'});
+const duck=make('span',{className:'duck-status',title:'Movie audio automatically lowers when someone speaks'});make('img',{src:'/assets/features/auto-duck.png',alt:''},duck);make('span',{textContent:'Voice detected · Movie lowered'},duck);
+bar.insertBefore(mute,before);bar.insertBefore(vol,before);bar.insertBefore(cc,before);bar.insertBefore(photo,before);bar.insertBefore(duck,before);
+mute.onclick=()=>{movieMuted=!movieMuted;video.muted=movieMuted;audioState.muted=movieMuted;muteLabel.textContent=movieMuted?'Movie muted':'Movie audio';muteIcon.src=movieMuted?'/assets/icons/volume-muted.png':'/assets/icons/volume.png';youtubePlayer?.setLocalAudio(base,movieMuted,audioState.ducking);};
+vol.oninput=()=>{base=Number(vol.value);audioState.volume=base;video.volume=base;youtubePlayer?.setLocalAudio(base,movieMuted,audioState.ducking);};
+cc.onclick=()=>{if(movieState?.type==='youtube'){toast('Use the YouTube CC button in the player controls.');return;}cues=!cues;cc.classList.toggle('on',cues);ccLabel.textContent=cues?'Subtitles on':'Subtitles off';if(track)track.mode=cues?'showing':'hidden';};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():screenBox.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{}));
+screenBox.ondblclick=()=>$('full').onclick();
+video.oncontextmenu=e=>e.preventDefault();
+video.addEventListener('pause',()=>{if(movieState?.playing&&socket?.connected&&navigator.onLine&&!video.ended&&!document.hidden)video.play().catch(()=>{});});
+photo.onclick=()=>file.click();
+file.onchange=async()=>{try{const img=await createImageBitmap(file.files[0]),c=make('canvas',{width:128,height:128}),s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);await api('/api/me/dp',{dp:c.toDataURL('image/jpeg',.8)},'PUT');toast('Photo updated.');}catch(e){toast(e.message);}};
+const plainSeats=renderSeats;
+renderSeats=function(){plainSeats();members.forEach(m=>{const b=$('seatGrid').children[m.seat-1];if(!m.seat||!b)return;const avatar=b.querySelector('.avatar');const fallback=`/assets/avatars/avatar-${String(((m.seat-1)%8)+1).padStart(2,'0')}.png`;avatar.replaceChildren(make('img',{src:m.dp||fallback,alt:'',loading:'lazy'}));if(m.id!==me?.id){b.disabled=false;b.title=`Adjust ${m.name}'s volume for yourself`;b.setAttribute('aria-label',`Adjust ${m.name}'s volume for yourself`);b.append(make('img',{className:'seat-volume-icon',src:'/assets/icons/volume.png',alt:''}));b.onclick=()=>person(m);}});};
+function person(m){document.querySelector('.mini')?.remove();const volumeHost=movieState?.type==='youtube'?document.querySelector('.seats'):document.body;const box=make('div',{className:'panel mini'+(movieState?.type==='youtube'?' mini-in-panel':''),role:'dialog','aria-label':`${m.name} personal volume`},volumeHost);const head=make('div',{className:'mini-heading'},box);make('img',{src:'/assets/features/person-volume.png',alt:''},head);make('span',{textContent:`${m.name} · Personal volume`},head);const range=make('input',{type:'range',min:0,max:1,step:.05,value:vols[m.id]??1,ariaLabel:`${m.name} volume`,oninput:e=>{vols[m.id]=Number(e.target.value);value.textContent=`${Math.round(vols[m.id]*100)}%`;const audio=remoteAudio.get(m.id);if(audio)audio.volume=vols[m.id];}},box);const value=make('span',{className:'volume-value',textContent:`${Math.round((vols[m.id]??1)*100)}%`},box);const done=make('button',{className:'ghost',textContent:'Done',onclick:()=>box.remove()},box);done.style.width='100%'}
+document.addEventListener('click',()=>{const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;ac=ac||new AudioCtor();if(ac.state==='suspended')ac.resume().catch(()=>{});},{passive:true});
+function loud(key,stream){if(!ac||!stream)return false;let m=meters.get(key);if(!m||m.stream!==stream){const node=ac.createAnalyser();node.fftSize=256;ac.createMediaStreamSource(stream).connect(node);m={stream,node,data:new Uint8Array(256)};meters.set(key,m);}m.node.getByteTimeDomainData(m.data);return m.data.some(v=>Math.abs(v-128)>14);}
+setInterval(()=>{const talking=new Set();for(const [id,a] of remoteAudio){a.volume=vols[id]??1;if(!voiceMuted&&a.volume>0&&loud(id,a.srcObject))talking.add(id);}
+if(!micMuted&&loud('me',localStream))talking.add(me?.id);
+if(talking.size)quietAt=Date.now()+900;const ducking=Date.now()<quietAt;const targetVolume=base*(ducking?.3:1);audioState.ducking=ducking;if(movieState?.type==='youtube'){youtubePlayer?.setLocalAudio(base,movieMuted,ducking);}else{video.volume=movieMuted?0:video.volume+(targetVolume-video.volume)*.32;}duck.classList.toggle('active',ducking);
+members.forEach(m=>{if(m.seat)$('seatGrid').children[m.seat-1]?.classList.toggle('speaking',talking.has(m.id));});},200);
+const secs=t=>t.split(':').reduce((a,x)=>a*60+parseFloat(x.replace(',','.')),0);
+async function subtitles(next){if(next.type==='youtube'){subId=null;ccLabel.textContent='YouTube captions';cc.title='Use the YouTube CC control inside the player';return;}if(next.subId===subId)return;subId=next.subId;ccLabel.textContent='Subtitles';cc.title='Toggle uploaded subtitles';track=track||video.addTextTrack('subtitles','Subtitles');track.mode='hidden';for(const c of [...(track.cues||[])])track.removeCue(c);if(!subId)return;const {vtt}=await api('/api/subtitle',undefined,'GET');for(const block of vtt.replace(/\r/g,'').split('\n\n')){const lines=block.split('\n'),i=lines.findIndex(l=>l.includes('-->'));if(i<0)continue;const [a,b]=lines[i].split('-->').map(x=>secs(x.trim().split(' ')[0]));if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)continue;try{track.addCue(new VTTCue(a,b,lines.slice(i+1).join('\n')));}catch(error){console.warn('Skipping invalid subtitle cue:',error);}}track.mode=cues?'showing':'hidden';}
+function removed(){clearSession('');document.querySelector('.mini')?.remove();document.querySelectorAll('.shade').forEach(e=>e.classList.add('hidden'));if(document.fullscreenElement)document.exitFullscreen();$('memberName').value=$('memberPassword').value='';show('removedPage');}
+$('removedOk').onclick=()=>hide('removedPage');
+let curtain=null,endsAt=0,tick=null;
+function closeCurtain(open){clearInterval(tick);const c=curtain;curtain=null;if(!c)return;if(!open)return c.remove();c.classList.add('open');setTimeout(()=>c.remove(),1000);}
+function countdown(n){if(n.type==='youtube'){if(curtain)closeCurtain(false);$('playStatus').textContent=n.countdown>0?`YouTube starts in ${Math.ceil(n.countdown/1000)} seconds.`:n.playing?'Synchronized YouTube playback.':'The owner has paused YouTube playback.';return;}if(!(n.countdown>0)){if(curtain)closeCurtain(n.playing);return;}endsAt=Date.now()+n.countdown;if(curtain)return;curtain=make('div',{className:'count'},screenBox);make('img',{className:'curtain-panel curtain-left',src:'/assets/features/countdown-curtain-left.png',alt:''},curtain);make('img',{className:'curtain-panel curtain-right',src:'/assets/features/countdown-curtain-right.png',alt:''},curtain);make('b',{textContent:'5'},curtain);const draw=()=>{const left=endsAt-Date.now();if(left<=0)return closeCurtain(true);curtain.lastChild.textContent=Math.ceil(left/1000);};draw();tick=setInterval(draw,100);}
+function bind(){if(!socket)return;socket.on('movie',countdown);socket.on('disconnect',()=>closeCurtain(false));socket.on('removed',removed);socket.on('connect_error',e=>{if(e.message==='removed')removed();});socket.on('movie',n=>subtitles(n).catch(()=>{subId=null;}));socket.on('reaction',i=>{const src=['/assets/reactions/laugh.png','/assets/reactions/love.png','/assets/reactions/popcorn.png','/assets/reactions/clap.png'][i];if(!src)return;if(movieState?.type==='youtube'){toast('A family reaction was shared.');return;}const e=make('img',{className:'fly',src,alt:''},screenBox);e.style.right=5+Math.random()*25+'%';e.style.bottom=(8+Math.random()*8)+'%';setTimeout(()=>e.remove(),2400);});}
+const plainConnect=connect;connect=function(){plainConnect();bind();};bind();
+</script></body></html>

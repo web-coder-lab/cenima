@@ -1,0 +1,8 @@
+Kotlin / Android build status (2026-12-31):
+- Full Gradle Android build was not run in this preparation workspace.
+- Android SDK and ANDROID_HOME are not configured.
+- No Gradle executable or Gradle wrapper is present in this environment.
+- A standalone kotlinc attempt did not complete before the workspace command timeout; therefore it is not counted as a successful Kotlin compile.
+- The project includes .github/workflows/build-android.yml to install JDK 17 and Gradle 8.9 in GitHub Actions and build the debug APK.
+
+Do not treat static resource/protocol checks as a substitute for a successful Gradle APK build and on-device validation.

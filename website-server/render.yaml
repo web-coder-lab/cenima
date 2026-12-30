@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: cenima
+    runtime: node
+    plan: starter
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: STREAM_SIGNING_SECRET
+        sync: false
+      - key: TURN_URL
+        sync: false
+      - key: TURN_USER
+        sync: false
+      - key: TURN_PASS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cenima-db
+          property: connectionString
+databases:
+  - name: cenima-db
+    plan: basic-256mb

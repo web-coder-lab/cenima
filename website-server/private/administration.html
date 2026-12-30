@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090912"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Cenima — Administration</title>
+<style>
+:root{color-scheme:dark;--bg:#090912;--panel:#141423;--panel2:#1c1b30;--ink:#f7f4ff;--muted:#9d9ab2;--amber:#f5bd58;--purple:#8d5cff;--line:#302b49;--red:#ff6f83}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#30204e 0,#151326 36%,#090912 76%);color:var(--ink);font:15px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit;min-width:0;color:var(--ink)}
+button{height:48px;padding:0 20px;border:0;border-radius:14px;background:#28253d;font-weight:700;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+button:hover:not(:disabled){filter:brightness(1.12)}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.4;cursor:default}
+input{height:48px;padding:0 18px;border:1px solid #302b49;border-radius:14px;background:#0c0c17;outline:none}
+input:focus{border-color:#f5bd58;box-shadow:0 0 0 3px #f5bd5818}
+.logo{font:700 36px Georgia,"Times New Roman",serif;color:var(--amber);letter-spacing:.1px;line-height:1.15}
+.m{color:var(--muted)}.g{flex:1;min-width:0}.c{display:flex;flex-direction:column;gap:12px}.r{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.p{background:linear-gradient(145deg,#1b1a2d,#12121f);border:1px solid #ffffff12;border-radius:20px}
+.a{background:var(--amber);color:#211500}.x{background:none;color:var(--red);padding:0 8px;min-width:28px;height:34px;border-radius:8px}
+/* Owner login — same quiet frame as reference 16 */
+#login{width:320px;max-width:92vw;margin:0 auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:22px;background:linear-gradient(145deg,#211d36,#11111e);border:1px solid #f5bd5833;border-radius:18px;box-shadow:0 24px 70px #0008}
+#login .logo{font-size:24px}#login .m{font-size:13px}#login button{height:44px}
+/* Dashboard — locked 16:9 cinema control layout */
+main{display:grid;grid-template-columns:minmax(0,1fr) 448px;gap:16px;min-height:100vh;height:100vh;padding:20px;align-items:stretch}
+main>section{min-width:0;min-height:0;display:flex;flex-direction:column;gap:16px}
+main>section>.logo{margin:0 0 2px}
+main>section>.r:first-of-type{gap:16px}
+#url{flex:1;min-width:160px;height:76px;border-radius:24px;padding:0 26px;font-size:24px}
+#load{height:76px;min-width:142px;border-radius:24px;font-size:21px}
+.screen{position:relative;isolation:isolate;width:100%;aspect-ratio:2.32;min-height:180px;flex:1;overflow:hidden;background:#171829;border-radius:24px}
+.screen video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;z-index:2}
+.landscape{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#29263f 0%,#5d405c 55%,#9a6075 100%);z-index:1}
+.landscape:before{content:"";position:absolute;inset:0;background:#2a2747;clip-path:polygon(0 72%,22% 36%,40% 66%,60% 45%,100% 79%,100% 100%,0 100%)}
+.landscape:after{content:"";position:absolute;inset:0;background:#11101f;clip-path:polygon(0 88%,30% 70%,59% 90%,83% 77%,100% 90%,100% 100%,0 100%)}
+.landscape .sun{position:absolute;z-index:2;width:18%;aspect-ratio:1;left:59%;top:24%;border-radius:50%;background:#ffe2a8}
+.screen video.active{display:block}.screen .yt-owner{display:none;position:absolute;inset:0;width:100%;height:100%;min-width:200px;min-height:200px;background:#05050a;z-index:3}.screen .yt-owner.active{display:block}.screen .yt-owner iframe{width:100%!important;height:100%!important;border:0}.screen.youtube-active .landscape{display:none}.screen.youtube-active{background:#05050a;aspect-ratio:16/9;min-height:270px}
+#bar{width:100%;height:7px;padding:0;border:0;border-radius:0;background:#353740;accent-color:#ff5a6e;cursor:pointer}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.controls button{height:76px;min-width:88px;border-radius:24px;font-size:22px}
+.controls #play{min-width:140px}.controls #x1,.controls #x2{min-width:76px}
+#msg{font-size:13px;overflow-wrap:anywhere}
+.aside{width:448px;min-width:0;padding:24px;flex:0 0 448px;gap:18px;overflow:hidden;border-radius:28px}
+.aside> b{font-size:24px;line-height:1.2}
+#list{display:flex;flex-direction:column;gap:12px;min-height:0}
+.member{flex-wrap:nowrap!important;gap:12px!important;min-width:0}
+.member .av{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#2f6bea;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;object-fit:cover}
+.member .g{font-size:22px;overflow-wrap:anywhere}
+.member .x{font-size:20px}
+#chat{min-height:70px;max-height:250px;overflow:auto;gap:12px;padding-right:4px}
+#chat .r{flex-wrap:nowrap;align-items:flex-start}
+#chat .g{overflow-wrap:anywhere;min-width:0;font-size:14px}
+#chat .x{flex:0 0 auto}
+.aside .actions{margin-top:auto;display:flex;gap:12px}
+.aside .actions button{height:76px;border-radius:22px;font-size:21px;flex:1;padding:0 16px}
+.aside .actions #clear{flex:0 0 auto}
+/* Dialogs */
+.shade{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.pop{width:430px;max-width:94vw;padding:22px;background:linear-gradient(145deg,#211d36,#11111e);border:1px solid #f5bd5844;border-radius:18px;box-shadow:0 22px 70px #0009}
+.pop b{font-size:19px}.pop .m{font-size:13px}.pop input{width:100%}.pop .r{flex-wrap:nowrap}.pop .r button{flex:1}
+#err,#adderr{color:var(--red);font-size:13px;min-height:1em}
+@media(max-width:1050px){
+  main{grid-template-columns:minmax(0,1fr) 320px;padding:14px;gap:12px}
+  .aside{width:320px;flex-basis:320px;padding:16px}
+  .aside> b{font-size:19px}.member .av{width:40px;height:40px;flex-basis:40px}.member .g{font-size:17px}
+  .aside .actions button{height:58px;font-size:16px}
+  #url{height:58px;font-size:17px}#load{height:58px;min-width:110px;font-size:17px}
+  .controls button{height:54px;min-width:64px;font-size:16px;border-radius:16px}.controls #play{min-width:100px}
+}
+@media(max-width:700px){
+  main{height:auto;min-height:100vh;display:flex;flex-direction:column;padding:12px}
+  main>section{gap:10px}.logo{font-size:28px}#url{height:48px;border-radius:14px;padding:0 14px;font-size:14px}#load{height:48px;min-width:88px;border-radius:14px;font-size:14px}
+  .screen{flex:none;aspect-ratio:16/9;min-height:0}.controls{gap:6px}.controls button{height:42px;min-width:48px;border-radius:12px;padding:0 10px;font-size:13px}
+  .controls #play{min-width:68px}.controls #x1,.controls #x2{min-width:48px}
+  .aside{width:100%;flex:1 0 auto;min-height:300px}.aside .actions button{height:48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Connection recovery, health status, and desktop-only layout */
+#serverStatus{font-size:12px;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+#serverStatus::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b5f74;margin-right:8px}
+#serverStatus.ok::before{background:#3ddc97;box-shadow:0 0 12px #3ddc9788}
+#serverStatus.bad::before{background:#ff8090;box-shadow:0 0 12px #ff809088}
+.network-overlay{position:fixed;inset:0;z-index:100;background:rgba(5,5,13,.9);backdrop-filter:blur(14px);display:grid;place-items:center;padding:24px}
+.network-card{width:min(460px,100%);padding:34px;border:1px solid #ffffff1b;border-radius:24px;background:linear-gradient(145deg,#211d36,#11111e);box-shadow:0 28px 90px #0009;text-align:center}
+.network-spinner{width:54px;height:54px;border:3px solid #ffffff20;border-top-color:var(--amber);border-right-color:#8d5cff;border-radius:50%;margin:0 auto 22px;animation:spin .9s linear infinite}
+.network-overlay.offline .network-spinner{border-top-color:var(--red);border-right-color:#ffffff30}
+@keyframes spin{to{transform:rotate(360deg)}}
+.network-card h2{font-size:25px;margin:0 0 9px}.network-card p{color:var(--muted);line-height:1.6;margin:0}
+#toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translateX(-50%);max-width:min(560px,90vw);padding:13px 19px;border:1px solid #ffffff20;border-radius:13px;background:#1d2030;box-shadow:0 14px 40px #0008;text-align:center}
+.mobile-only{display:none}
+@media(max-width:900px){body>*:not(.mobile-only){display:none!important}.mobile-only{position:fixed;inset:0;display:grid;place-items:center;padding:28px;text-align:center;background:var(--bg)}.mobile-only .p{max-width:440px;padding:34px}.mobile-only p{color:var(--muted);line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.network-spinner{animation:none}}
+
+.logo{display:flex;align-items:center;gap:12px;font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.6px}.logo img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 10px #8d5cff55)}
+button img{width:21px;height:21px;object-fit:contain;vertical-align:middle;margin-right:8px}
+#play img,#stop img{width:24px;height:24px;vertical-align:middle}
+.owner-feature-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
+.owner-feature-card{min-width:0;min-height:76px;display:flex;align-items:center;gap:13px;padding:12px 15px;border:1px solid #ffffff14;border-radius:17px;background:linear-gradient(145deg,#1b1a2d,#11111f)}
+.owner-feature-card>img{width:42px;height:42px;object-fit:contain;flex:0 0 42px}.owner-feature-card b{display:block;color:var(--ink);font-size:13px}.owner-feature-card span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.queue-content{min-width:0;flex:1}.queue-content b{display:flex;align-items:center;gap:8px}.countdown-note{display:inline-flex!important;align-items:center;gap:4px;color:#cfc4e8!important;font-size:9px!important;font-weight:600}.countdown-note img{width:21px;height:21px;object-fit:contain}.queue-content small{font-size:10px;border-radius:99px;background:#8d5cff35;color:#d9c6ff;padding:3px 7px}
+#queueItems{display:flex;gap:7px;flex-wrap:wrap;list-style:none;margin-top:6px;max-height:38px;overflow:auto}#queueItems li{font-size:10px;color:#c9c2db;background:#28253d;border:1px solid #ffffff12;border-radius:8px;padding:4px 7px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#savedPosition strong{color:var(--amber)}#savedPosition .resume-time{color:var(--amber);font-weight:800}
+.network-overlay{position:fixed;inset:0;z-index:100;background:#05050dee;backdrop-filter:blur(14px);display:grid;place-items:center;padding:24px}.network-card{width:min(460px,100%);padding:32px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#211d36,#11111e);text-align:center;box-shadow:0 28px 90px #000b}.network-card img{width:100px;height:76px;object-fit:contain}.network-spinner{width:48px;height:48px;border:3px solid #ffffff20;border-top-color:var(--amber);border-right-color:var(--purple);border-radius:50%;margin:10px auto 18px;animation:spin .9s linear infinite}.network-card h2{font-size:24px;margin:0 0 8px}.network-card p{font-size:13px;color:var(--muted);line-height:1.6}@keyframes spin{to{transform:rotate(360deg)}}
+.desktop-block{display:none}.desktop-block img{width:100px;height:100px;object-fit:contain}.desktop-block h1{font-size:26px;margin:10px 0}.desktop-block p{color:var(--muted);line-height:1.6}
+@media(max-width:900px){body>*:not(.desktop-block){display:none!important}.desktop-block{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% -15%,#30204e 0,#151326 36%,#090912 76%)}.desktop-block .p{max-width:430px;padding:34px}}
+.poster-mark{position:absolute;z-index:3;width:150px;height:160px;object-fit:contain;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.8;filter:drop-shadow(0 8px 24px #8d5cff55)}
+.feature-actions button{display:inline-flex;align-items:center;gap:8px}.feature-actions img{width:22px;height:22px;margin:0}.member-action img{width:21px;height:21px;object-fit:contain;margin:0}.member-action{display:grid;place-items:center;min-width:34px;padding:0}.queue-content{max-height:56px;overflow:hidden}
+@media(max-height:820px) and (min-width:1051px){.owner-feature-card{min-height:60px;padding:8px 12px}.owner-feature-card>img{width:34px;height:34px;flex-basis:34px}.owner-feature-card span{font-size:10px}.owner-feature-strip{gap:8px}}
+@media(max-width:1050px){.owner-feature-strip{grid-template-columns:1fr 1fr}.owner-feature-card{min-height:62px;padding:8px}.owner-feature-card>img{width:32px;height:32px;flex-basis:32px}}
+
+
+.owner-countdown{position:absolute;inset:0;z-index:8;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:#09091222}.owner-countdown img{position:absolute;top:0;width:51%;height:100%;object-fit:fill;transition:transform 1.05s cubic-bezier(.7,0,.2,1);filter:drop-shadow(0 0 18px #0008)}.owner-countdown .left{left:0}.owner-countdown .right{right:0}.owner-countdown b{position:relative;z-index:2;display:grid;place-items:center;width:clamp(70px,8vw,120px);aspect-ratio:1;border:3px solid var(--amber);border-radius:50%;background:radial-gradient(circle,#30204e,#090912);font:900 clamp(54px,7vw,90px) Georgia,serif;color:#ffe3a2;text-shadow:0 0 35px #f5bd5888;box-shadow:0 0 45px #8d5cff66}.owner-countdown.open .left{transform:translateX(-105%)}.owner-countdown.open .right{transform:translateX(105%)}.owner-countdown.open b{opacity:0;transition:opacity .2s}
+
+</style>
+</head>
+<body>
+<div class="desktop-block"><div class="p"><img src="/assets/brand/cenima-mark-128.png" alt="Cenima"><h1>Cenima is designed for desktop</h1><p>Open the administration panel on a PC or laptop.</p></div></div>
+<form id="login" class="p c">
+  <span class="logo"><img src="/assets/brand/cenima-mark-48.png" alt="">Cenima Administration</span>
+  <span class="m">Secure owner access</span>
+  <input id="pw" type="password" placeholder="Owner password" aria-label="Owner password" required autocomplete="current-password">
+  <button class="a">Sign in</button>
+  <span id="err" role="alert"></span>
+</form>
+<main id="dash" hidden>
+  <section>
+    <div class="r" style="align-items:center"><span class="logo"><img src="/assets/brand/cenima-mark-48.png" alt="">Cenima Administration</span><span id="serverStatus" class="bad">Connecting to server</span></div>
+    <div class="r">
+      <input id="url" placeholder="Paste a YouTube, MP4 or M3U8 link" aria-label="Movie or YouTube link" autocomplete="url">
+      <button class="a" id="load" type="button">Confirm</button>
+    </div>
+    <div id="sourceHint" class="m" style="font-size:11px">YouTube watch, youtu.be, Shorts and live links are supported. Embedding must be allowed by the video owner.</div>
+    <div id="loadInlineConfirm" class="r" hidden style="padding:10px 14px;border:1px solid #f5bd5855;border-radius:14px;background:#1b1a2d">
+      <span class="g" style="font-size:13px">Replace the current movie for everyone?</span>
+      <button id="loadCancel" type="button">Cancel</button><button class="a" id="loadInlineYes" type="button">Confirm movie</button>
+    </div>
+    <div class="owner-feature-strip">
+      <div class="owner-feature-card continue-card"><img src="/assets/features/continue-watching.png" alt=""><div><b>Continue watching</b><span id="savedPosition">Checking saved positions…</span></div></div>
+      <div class="owner-feature-card queue-card"><img src="/assets/features/movie-queue.png" alt=""><div class="queue-content"><b>Upcoming movies <small id="queueCount">0</small><span class="countdown-note"><img src="/assets/features/countdown.png" alt="">5s synced start</span></b><ol id="queueItems"><li>No movies queued.</li></ol></div></div>
+    </div>
+    <div class="screen p">
+      <div class="landscape" id="poster"><img class="poster-mark" src="/assets/brand/cenima-stacked.png" alt="Cenima"></div>
+      <video id="v" muted playsinline></video>
+      <div id="ytOwner" class="yt-owner" aria-label="YouTube owner preview"></div>
+    </div>
+    <button id="ownerYtStart" class="a" type="button" hidden>Start YouTube preview</button>
+    <input id="bar" type="range" min="0" value="0" step="1" aria-label="Movie position">
+    <div class="r controls">
+      <button id="back" type="button">−10s</button>
+      <button id="stop" type="button"><img src="/assets/icons/stop.png" alt="">Stop</button>
+      <button id="play" class="a" type="button"><img src="/assets/icons/play.png" alt="">Play</button>
+      <button id="pause" type="button"><img src="/assets/icons/pause.png" alt="">Pause</button>
+      <button id="fwd" type="button">+10s</button>
+      <span id="msg" class="g m" role="status"></span>
+      <button id="x1" class="a" type="button">1x</button>
+      <button id="x2" type="button">2x</button>
+    </div>
+  </section>
+  <aside class="p c aside">
+    <b id="count">Members</b>
+    <div id="list"></div>
+    <b>Live chat</b>
+    <div id="chat" class="c g"></div>
+    <form id="youtubeAdd" class="p c" hidden style="padding:14px;gap:8px">
+      <b style="font-size:14px">Add a member</b>
+      <input id="youtubeMemberName" placeholder="Member name" maxlength="20" required autocomplete="off">
+      <input id="youtubeMemberPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" required autocomplete="new-password">
+      <span id="youtubeAddError" role="alert" style="font-size:12px;color:#ff8d9e"></span>
+      <div class="r"><button type="button" id="youtubeAddCancel">Cancel</button><button class="a" type="submit">Create</button></div>
+    </form>
+    <div class="actions">
+      <button class="g" id="add" type="button">+ Member</button>
+      <button id="clear" type="button">Clear Reactions</button><button id="logout" type="button">Sign Out</button>
+    </div>
+  </aside>
+</main>
+<div id="addbox" class="shade" hidden>
+  <form id="addform" class="p c pop">
+    <b>Add a member</b>
+    <input id="name" placeholder="Member name" maxlength="20" required autocomplete="off">
+    <input id="mpw" type="password" placeholder="Password (at least 6 characters)" minlength="6" required autocomplete="new-password">
+    <span id="adderr" role="alert"></span>
+    <div class="r"><button type="button" data-close>Cancel</button><button class="a">Create member</button></div>
+  </form>
+</div>
+<div id="loadbox" class="shade" hidden>
+  <div class="p c pop">
+    <b>Confirm movie for everyone?</b>
+    <span class="m">YouTube videos require embedding permission. Existing MP4 and M3U8 links remain supported. The current movie will be replaced.</span>
+    <div class="r"><button type="button" data-close>Cancel</button><button class="a" id="loadyes" type="button">Load movie</button></div>
+  </div>
+</div>
+<div id="delbox" class="shade" hidden>
+  <div class="p c pop">
+    <b id="deltext"></b>
+    <div class="r"><button type="button" data-close>Cancel</button><button class="a" id="delyes" type="button" style="background:#ff5a6e;color:#26080d">Remove</button></div>
+  </div>
+</div>
+<div id="networkOverlay" hidden class="network-overlay"><div class="network-card"><img id="networkStateArt" src="/assets/states/reconnecting.png" alt=""><div class="network-spinner"></div><h2 id="networkTitle"></h2><p id="networkMessage"></p></div></div><div id="toast" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:#211d34;padding:12px 18px;border-radius:12px"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/vendor/hls.min.js"></script>
+<script src="/assets/js/cenima-youtube.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('cenima-owner-token') || null;
+let socket = null, deleteId = null, movie = {}, loadedUrl = null, hls = null, youtubeOwner = null, loadedType = null;
+let socketConnected = false, stateReady = false, movieReady = false, wasConnected = false;
+let toastTimer = null, healthTimer = null;
+let savedHistory = [], savedQueue = [];
+
+function youtubePreviewActive() { return movie.type === 'youtube' && !!youtubeOwner; }
+function toast(message) {
+  if (youtubePreviewActive()) { $('msg').textContent = message; return; }
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
+}
+function showNetwork(mode) {
+  const offline = mode === 'offline';
+  if (youtubePreviewActive()) {
+    $('networkOverlay').hidden = true;
+    $('serverStatus').textContent = offline ? 'Internet connection lost · YouTube may buffer' : 'Reconnecting · YouTube player remains visible';
+    $('serverStatus').className = 'bad';
+    $('msg').textContent = offline ? 'Connection lost. The official YouTube player may continue while buffered.' : 'Reconnecting to Cenima. The YouTube player remains unobstructed.';
+    return;
+  }
+  $('networkOverlay').classList.toggle('offline', offline);
+  $('networkStateArt').src = offline ? '/assets/states/offline.png' : '/assets/states/reconnecting.png';
+  $('networkTitle').textContent = offline ? 'You are offline' : 'Reconnecting to Cenima';
+  $('networkMessage').textContent = offline
+    ? 'Your internet connection was interrupted. The dashboard will reconnect automatically when your connection returns.'
+    : 'The owner dashboard is reconnecting. Your movie controls, member list, and chat will refresh when the server responds.';
+  $('networkOverlay').hidden = false;
+  $('serverStatus').textContent = offline ? 'Internet connection lost' : 'Reconnecting';
+  $('serverStatus').className = 'bad';
+}
+function updateNetworkState() {
+  if (youtubePreviewActive()) {
+    $('networkOverlay').hidden = true;
+    $('serverStatus').textContent = !navigator.onLine ? 'Internet connection lost · YouTube may buffer' : socketConnected ? 'Connected' : 'Reconnecting · YouTube visible';
+    $('serverStatus').className = socketConnected && navigator.onLine ? 'ok' : 'bad';
+    return;
+  }
+  if (!navigator.onLine) { showNetwork('offline'); return; }
+  if (token && (!socketConnected || !stateReady || !movieReady)) { showNetwork('reconnecting'); return; }
+  $('networkOverlay').hidden = true;
+  if (socketConnected) {
+    $('serverStatus').textContent = 'Connected';
+    $('serverStatus').className = 'ok';
+    if (wasConnected) toast('Connection restored. Dashboard data is up to date.');
+    wasConnected = true;
+  }
+}
+window.addEventListener('offline', () => {
+  clearOwnerCurtain(false);
+  socketConnected = false; stateReady = false; movieReady = false;
+  $('v').pause(); hls?.destroy(); hls = null; loadedUrl = null;
+  socket?.disconnect(); showNetwork('offline');
+});
+window.addEventListener('online', () => {
+  if (token) { showNetwork('reconnecting'); if (socket) socket.connect(); else openDashboard(); }
+  else updateNetworkState();
+});
+
+async function api(method, url, body) {
+  if (!navigator.onLine) throw new Error('You are offline. Check your internet connection and try again.');
+  let response;
+  try {
+    response = await fetch(url, {
+      method,
+      headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(15000)
+    });
+  } catch (error) {
+    if (error.name === 'TimeoutError') throw new Error('The server is taking too long to respond. Please try again.');
+    throw new Error('Could not reach the Cenima server. Check your connection and try again.');
+  }
+  let data = {};
+  try { data = await response.json(); } catch { throw new Error('The server returned an unreadable response.'); }
+  if (response.status === 401 && token) {
+    logout(false);
+    throw new Error('Your owner session expired. Please sign in again.');
+  }
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+  return data;
+}
+function el(tag, props) { return Object.assign(document.createElement(tag), props); }
+function closeDialogs() { $('addbox').hidden = $('delbox').hidden = $('loadbox').hidden = true; }
+function logout(callServer = true) {
+  const oldToken = token;
+  token = null;
+  sessionStorage.removeItem('cenima-owner-token');
+  clearInterval(healthTimer);
+  socket?.disconnect(); socket = null;
+  socketConnected = false; stateReady = false; movieReady = false;
+  if (callServer && oldToken && navigator.onLine) {
+    fetch('/api/logout', { method: 'POST', headers: { authorization: 'Bearer ' + oldToken } }).catch(() => {});
+  }
+  $('dash').hidden = true;
+  $('login').hidden = false;
+  $('pw').value = '';
+  $('err').textContent = '';
+  $('networkOverlay').hidden = true;
+  $('serverStatus').textContent = 'Signed out';
+  $('serverStatus').className = 'bad';
+}
+
+let ownerCurtain = null, ownerCountdownEnds = 0, ownerCountdownTimer = null;
+function clearOwnerCurtain(open) {
+  clearInterval(ownerCountdownTimer); ownerCountdownTimer = null;
+  const item = ownerCurtain; ownerCurtain = null; if (!item) return;
+  if (!open) { item.remove(); return; }
+  item.classList.add('open'); setTimeout(() => item.remove(), 1100);
+}
+function syncOwnerCountdown(next) {
+  if (next.type === 'youtube') {
+    if (ownerCurtain) clearOwnerCurtain(false);
+    $('sourceHint').textContent = next.countdown > 0 ? `YouTube starts in ${Math.ceil(next.countdown / 1000)} seconds. The official player remains unobstructed.` : 'YouTube playback is controlled from this dashboard. Member seek and pause controls are disabled; the official player is unobstructed.';
+    return;
+  }
+  $('sourceHint').textContent = 'MP4 and M3U8 streams support uploaded WebVTT subtitles. YouTube captions use the official player CC control.';
+  if (!(next.countdown > 0)) { if (ownerCurtain) clearOwnerCurtain(!!next.playing); return; }
+  ownerCountdownEnds = Date.now() + next.countdown;
+  if (!ownerCurtain) {
+    ownerCurtain = el('div', { className: 'owner-countdown' });
+    ownerCurtain.append(el('img', { className: 'left', src: '/assets/features/countdown-curtain-left.png', alt: '' }));
+    ownerCurtain.append(el('img', { className: 'right', src: '/assets/features/countdown-curtain-right.png', alt: '' }));
+    ownerCurtain.append(el('b', { textContent: '5' }));
+    document.querySelector('.screen').append(ownerCurtain);
+  }
+  const draw = () => { if (!ownerCurtain) return; const left=ownerCountdownEnds-Date.now(); if(left<=0){clearOwnerCurtain(true);return;} ownerCurtain.lastChild.textContent=String(Math.ceil(left/1000)); };
+  draw(); if(!ownerCountdownTimer) ownerCountdownTimer=setInterval(draw,100);
+}
+
+function openDashboard() {
+  $('login').hidden = true;
+  $('dash').hidden = false;
+  socket?.disconnect();
+  stateReady = false; movieReady = false; socketConnected = false;
+  showNetwork(navigator.onLine ? 'reconnecting' : 'offline');
+  socket = io({
+    auth: { token },
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 800,
+    reconnectionDelayMax: 10000,
+    timeout: 12000
+  });
+  socket.on('connect', () => {
+    socketConnected = true;
+    stateReady = false; movieReady = false;
+    updateNetworkState();
+    checkServerHealth();
+  });
+  socket.on('disconnect', reason => {
+    clearOwnerCurtain(false);
+    socketConnected = false; stateReady = false; movieReady = false;
+    if (reason === 'io client disconnect') return;
+    $('v').pause();
+    loadedUrl = null; hls?.destroy(); hls = null;
+    if (reason === 'io server disconnect') { logout(false); $('err').textContent = 'Your owner session expired. Please sign in again.'; return; }
+    showNetwork(navigator.onLine ? 'reconnecting' : 'offline');
+  });
+  socket.on('connect_error', error => {
+    if (error.message === 'unauthorized') { logout(false); $('err').textContent = 'Your owner session is invalid or has expired.'; }
+    else showNetwork(navigator.onLine ? 'reconnecting' : 'offline');
+  });
+  socket.on('movie', onMovie);
+  socket.on('chat', list => {
+    $('chat').replaceChildren(...list.map(message => {
+      const row = el('div', { className: 'r' });
+      const remove = el('button', { className: 'x', textContent: '✕', ariaLabel: 'Delete message', type: 'button' });
+      remove.onclick = async () => {
+        remove.disabled = true;
+        try { await api('DELETE', '/api/owner/messages/' + message.id); toast('Message deleted.'); }
+        catch (error) { $('msg').textContent = error.message; remove.disabled = false; }
+      };
+      const text = el('span', { className: 'g', textContent: message.name + ': ' + message.text });
+      text.style.overflowWrap = 'anywhere'; text.style.minWidth = '0';
+      row.style.flexWrap = 'nowrap'; row.append(text, remove); return row;
+    }));
+  });
+  socket.on('state', state => {
+    $('count').textContent = `Members · ${state.online} online · ${state.members.length} accounts`;
+    $('list').replaceChildren(...state.members.map(member => {
+      const row = el('div', { className: 'r member' });
+      const avatar = member.dp
+        ? el('img', { className: 'av', src: member.dp, alt: '' })
+        : el('img', { className: 'av', src: `/assets/avatars/avatar-${String(((member.id-1)%8)+1).padStart(2,'0')}.png`, alt: '' });
+      const name = el('span', { className: 'g', textContent: member.name + (member.seat ? ` · Seat ${member.seat}` : '') });
+      const dot = el('span', { textContent: '●', title: member.online ? 'Online' : 'Offline' });
+      dot.style.color = member.online ? '#3ddc97' : '#5b5f74';
+      const mute = el('button', { className: 'x member-action', title: 'Mute microphone', ariaLabel: 'Mute ' + member.name, type: 'button' });
+      mute.append(el('img', { src: '/assets/icons/microphone-muted.png', alt: '' }));
+      mute.onclick = async () => {
+        mute.disabled = true;
+        try { await api('POST', '/api/owner/mute/' + member.id); toast(`${member.name}'s microphone was muted.`); }
+        catch (error) { $('msg').textContent = error.message; }
+        finally { mute.disabled = false; }
+      };
+      const remove = el('button', { className: 'x member-action', title: 'Remove member', ariaLabel: 'Remove ' + member.name, type: 'button' });
+      remove.append(el('img', { src: '/assets/icons/close.png', alt: '' }));
+      remove.onclick = async () => { if (youtubePreviewActive()) { if (row.nextElementSibling?.classList.contains('youtube-member-confirm')) row.nextElementSibling.remove(); const confirmRow = el('div', { className: 'r youtube-member-confirm' }); const label = el('span', { className: 'g', textContent: `Remove ${member.name}?` }); const cancel = el('button', { type: 'button', textContent: 'Cancel' }); const yes = el('button', { type: 'button', className: 'a', textContent: 'Remove' }); cancel.onclick = () => confirmRow.remove(); yes.onclick = async () => { yes.disabled = true; try { await api('DELETE', '/api/owner/members/' + member.id); confirmRow.remove(); toast('Member account removed.'); } catch (error) { $('msg').textContent = error.message; yes.disabled = false; } }; confirmRow.append(label, cancel, yes); row.after(confirmRow); return; } deleteId = member.id; $('deltext').textContent = `Remove ${member.name}?`; $('delbox').hidden = false; };
+      row.append(avatar, name, dot, mute, remove); return row;
+    }));
+    stateReady = true;
+    updateNetworkState();
+  });
+  healthTimer = setInterval(checkServerHealth, 25000);
+  updateNetworkState();
+}
+
+function formatPosition(seconds) { const n=Math.max(0,Math.floor(Number(seconds)||0)); const h=Math.floor(n/3600),m=Math.floor((n%3600)/60),s=n%60; return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`; }
+function renderOwnerMeta() {
+  const list=$('queueItems'); if(list){ list.replaceChildren(); $('queueCount').textContent=String(savedQueue.length); if(!savedQueue.length){list.append(el('li',{textContent:'No movies queued.'}));} else savedQueue.forEach((item,index)=>list.append(el('li',{textContent:`${index+1}. ${item.label||'Queued movie'}`,title:item.label||''}))); }
+  updateResumeHint();
+}
+function updateResumeHint() {
+  const label=$('savedPosition'); if(!label)return; const raw=$('url')?.value.trim()||'';
+  let normalized=raw;try{normalized=new URL(raw).href;}catch{} let found=savedHistory.find(item=>item.url===normalized);
+  if(!raw){label.textContent='Enter a movie URL to check its saved position.';return;}
+  if(found){label.replaceChildren(document.createTextNode('Saved position found · '),el('strong',{className:'resume-time',textContent:formatPosition(found.position)}),document.createTextNode(' · Loading this movie will resume automatically.'));}
+  else label.textContent='No saved position for this source. It will start at the beginning.';
+}
+$('url').addEventListener('input',updateResumeHint);
+
+async function checkServerHealth() {
+  if (!token || !navigator.onLine) return;
+  try {
+    const status = await api('GET', '/api/owner/status');
+    $('serverStatus').textContent = status.database === 'connected' ? 'Server and database online' : 'Database unavailable';
+    $('serverStatus').className = status.database === 'connected' ? 'ok' : 'bad';
+    savedHistory = status.history || []; savedQueue = status.queue || []; renderOwnerMeta();
+  } catch (error) {
+    $('serverStatus').textContent = error.message;
+    $('serverStatus').className = 'bad';
+  }
+}
+
+const close = () => closeDialogs();
+document.querySelectorAll('[data-close]').forEach(button => button.onclick = close);
+$('add').onclick = () => { if (youtubePreviewActive()) { $('youtubeAdd').reset(); $('youtubeAddError').textContent = ''; $('youtubeAdd').hidden = false; $('youtubeMemberName').focus(); return; } $('addform').reset(); $('adderr').textContent = ''; $('addbox').hidden = false; };
+$('youtubeAddCancel').onclick = () => { $('youtubeAdd').hidden = true; };
+$('youtubeAdd').onsubmit = async event => { event.preventDefault(); $('youtubeAddError').textContent = ''; try { await api('POST', '/api/owner/members', { name: $('youtubeMemberName').value.trim(), password: $('youtubeMemberPassword').value }); $('youtubeAdd').hidden = true; toast('Member account created.'); } catch (error) { $('youtubeAddError').textContent = error.message; } };
+$('login').onsubmit = async event => {
+  event.preventDefault();
+  $('err').textContent = '';
+  const submit = $('login').querySelector('button[type="submit"]') || $('login').querySelector('button');
+  submit.disabled = true;
+  try {
+    token = (await api('POST', '/api/owner/login', { password: $('pw').value })).token;
+    sessionStorage.setItem('cenima-owner-token', token);
+    openDashboard();
+  } catch (error) { $('err').textContent = error.message; }
+  finally { submit.disabled = false; }
+};
+$('addform').onsubmit = async event => {
+  event.preventDefault();
+  $('adderr').textContent = '';
+  try {
+    await api('POST', '/api/owner/members', { name: $('name').value.trim(), password: $('mpw').value });
+    close(); toast('Member account created.');
+  } catch (error) { $('adderr').textContent = error.message; }
+};
+$('delyes').onclick = async () => {
+  $('delyes').disabled = true;
+  try { await api('DELETE', '/api/owner/members/' + deleteId); close(); toast('Member account removed.'); }
+  catch (error) { $('deltext').textContent = error.message; }
+  finally { $('delyes').disabled = false; }
+};
+$('logout').onclick = () => logout(true);
+
+const video = $('v');
+const ownerScreen = document.querySelector('.screen');
+function destroyOwnerYoutube() {
+  youtubeOwner?.destroy(); youtubeOwner = null;
+  $('ytOwner').replaceChildren(); $('ytOwner').classList.remove('active');
+  $('ownerYtStart').hidden = true;
+  ownerScreen.classList.remove('youtube-active');
+}
+function getOwnerTime() {
+  return movie.type === 'youtube' ? (youtubeOwner?.getCurrentTime() || 0) : (video.currentTime || 0);
+}
+function getOwnerDuration() {
+  return movie.type === 'youtube' ? (youtubeOwner?.getDuration() || 0) : (video.duration || 0);
+}
+function setOwnerBar() {
+  const duration = getOwnerDuration();
+  $('bar').max = String(duration || 0);
+  $('bar').value = String(Math.min(getOwnerTime(), duration || getOwnerTime()));
+}
+function createOwnerYoutube(next) {
+  const mount = $('ytOwner');
+  mount.classList.add('active');
+  ownerScreen.classList.add('youtube-active');
+  youtubeOwner = new CenimaYouTube.Player(mount, {
+    onReady: () => {
+      if (movie.type === 'youtube') youtubeOwner?.sync(movie);
+      youtubeOwner?.setLocalAudio(1, true, false); // Keep the admin preview muted, as before.
+      setOwnerBar();
+    },
+    onError: message => { $('msg').textContent = message; toast(message); },
+    onAutoplayBlocked: () => { $('ownerYtStart').hidden = !movie.playing; $('msg').textContent = movie.playing ? 'The browser blocked automatic preview playback. Use the Start YouTube preview button below the player.' : 'The owner has paused playback.'; },
+    onRateUnavailable: rate => { $('msg').textContent = `${rate}x playback is not available for this YouTube video. Choose a supported speed.`; }
+  }, { controls: false, disablekb: true, fullscreen: false });
+  youtubeOwner.sync(next);
+}
+function onMovie(next) {
+  movie = next;
+  movieReady = true;
+  syncOwnerCountdown(next);
+  $('poster').hidden = !!next.url;
+  if (next.type === 'youtube' && next.videoId) {
+    hls?.destroy(); hls = null;
+    video.pause(); video.removeAttribute('src'); video.load(); video.classList.remove('active');
+    if (loadedType !== 'youtube' || loadedUrl !== next.url || !youtubeOwner) {
+      destroyOwnerYoutube();
+      loadedType = 'youtube'; loadedUrl = next.url;
+      createOwnerYoutube(next);
+    } else {
+      youtubeOwner.sync(next);
+    }
+    $('play').className = next.playing ? '' : 'a';
+    $('pause').className = next.playing ? 'a' : '';
+    if (!next.playing || next.stopped) $('ownerYtStart').hidden = true;
+    $('stop').className = next.playing ? 'a' : '';
+    $('x1').className = next.rate === 1 ? 'a' : '';
+    $('x2').className = next.rate === 2 ? 'a' : '';
+    $('msg').textContent = next.countdown > 0 ? `YouTube starts in ${Math.ceil(next.countdown / 1000)} seconds.` : 'YouTube room state synchronized.';
+    setOwnerBar(); updateNetworkState(); return;
+  }
+  if (youtubeOwner || loadedType === 'youtube') destroyOwnerYoutube();
+  loadedType = next.type || (next.url ? 'mp4' : null);
+  video.classList.toggle('active', !!next.url);
+  if (next.url !== loadedUrl) {
+    loadedUrl = next.url;
+    hls?.destroy(); hls = null;
+    video.pause();
+    if (!next.url) {
+      video.removeAttribute('src'); video.load();
+    } else if ((next.type === 'hls' || /\.m3u8(?:\?|$)/i.test(next.url)) && window.Hls && Hls.isSupported()) {
+      hls = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
+      hls.loadSource(next.url); hls.attachMedia(video);
+      hls.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal) $('msg').textContent = 'The HLS preview could not be loaded. Check the movie source.'; });
+    } else if (next.url) { video.src = next.url; video.load(); }
+  }
+  if (Number.isFinite(next.position) && video.readyState > 0 && Math.abs(video.currentTime - next.position) > 2) {
+    try { video.currentTime = next.position; } catch { /* Wait until media metadata is available. */ }
+  }
+  video.playbackRate = next.rate || 1;
+  if (next.playing) video.play().catch(() => { $('msg').textContent = 'Click the preview to start playback in this browser.'; });
+  else video.pause();
+  $('play').className = next.playing ? '' : 'a';
+  $('pause').className = next.playing ? 'a' : '';
+  $('stop').className = next.playing ? 'a' : '';
+  $('x1').className = next.rate === 1 ? 'a' : '';
+  $('x2').className = next.rate === 2 ? 'a' : '';
+  $('msg').textContent = next.countdown > 0 ? `Movie starts in ${Math.ceil(next.countdown / 1000)} seconds.` : 'Room playback state synchronized.';
+  setOwnerBar(); updateNetworkState();
+}
+video.ontimeupdate = setOwnerBar;
+video.onerror = () => { if (movie.url && navigator.onLine) $('msg').textContent = 'Movie preview failed. Use a direct MP4 or HLS M3U8 stream URL.'; };
+video.onloadedmetadata = () => {
+  if (Number.isFinite(movie.position)) { try { video.currentTime = movie.position; } catch { /* Wait until media metadata is available. */ } }
+  if (movie.playing) video.play().catch(() => { $('msg').textContent = 'Click the preview to start playback.'; });
+};
+setInterval(() => { if (movie.type === 'youtube') setOwnerBar(); }, 500);
+const send = async body => {
+  $('msg').textContent = 'Sending command…';
+  try { await api('POST', '/api/owner/movie', body); $('msg').textContent = 'Command sent to all connected members.'; }
+  catch (error) { $('msg').textContent = error.message; }
+};
+$('load').onclick = () => {
+  const value = $('url').value.trim();
+  if (!value) { $('msg').textContent = 'Paste a YouTube watch, youtu.be, Shorts, live, MP4 or M3U8 link.'; return; }
+  $('loadInlineConfirm').hidden = false;
+};
+$('loadCancel').onclick = () => { $('loadInlineConfirm').hidden = true; };
+$('loadInlineYes').onclick = () => { $('loadInlineConfirm').hidden = true; $('ownerYtStart').hidden = true; send({ action: 'load', url: $('url').value.trim() }); };
+$('ownerYtStart').onclick = () => { if (!movie.playing || movie.stopped) { $('ownerYtStart').hidden = true; $('msg').textContent = 'Only the owner can start shared playback.'; return; } if (youtubeOwner?.playFromGesture()) { $('ownerYtStart').hidden = true; $('msg').textContent = 'Owner preview joined the synchronized position.'; } else $('msg').textContent = 'The YouTube preview is still loading. Try again shortly.'; };
+$('loadyes').onclick = () => { close(); send({ action: 'load', url: $('url').value.trim() }); };
+$('play').onclick = () => send({ action: 'play' });
+$('pause').onclick = () => send({ action: 'pause' });
+$('stop').onclick = () => send({ action: 'stop' });
+$('back').onclick = () => send({ action: 'seek', position: Math.max(0, getOwnerTime() - 10) });
+$('fwd').onclick = () => send({ action: 'seek', position: getOwnerTime() + 10 });
+$('bar').onchange = () => send({ action: 'seek', position: Number($('bar').value) });
+$('x1').onclick = () => send({ action: 'rate', rate: 1 });
+$('x2').onclick = () => { if (movie.type === 'youtube' && youtubeOwner && !youtubeOwner.getAvailablePlaybackRates().includes(2)) { $('msg').textContent = '2x playback is not available for this YouTube video.'; return; } send({ action: 'rate', rate: 2 }); };
+
+$('clear').onclick = async () => {
+  try { await api('DELETE', '/api/owner/reactions'); toast('Reaction counters cleared.'); }
+  catch (error) { $('msg').textContent = error.message; }
+};
+
+if (token) openDashboard();
+else {
+  $('serverStatus').textContent = 'Sign in required';
+  $('serverStatus').className = 'bad';
+  if (!navigator.onLine) showNetwork('offline');
+}
+</script>
+<script>
+{const row=document.createElement('div');row.className='r feature-actions';row.innerHTML='<button type="button"><img src="/assets/features/movie-queue.png" alt="">Add to queue</button><button type="button"><img src="/assets/icons/play.png" alt="">Play next</button><button type="button"><img src="/assets/features/subtitles-cc.png" alt="">Upload subtitles (.vtt)</button><input type="file" accept=".vtt,text/vtt" hidden>';
+$('bar').before(row);const [add,nxt,sub,f]=row.children;
+const run=async(path,body)=>{try{const r=await api('POST',path,body);$('msg').textContent=r.queued===undefined?'Subtitles added.':`${r.queued} movie(s) in queue.`;await checkServerHealth();}catch(e){$('msg').textContent=e.message;}};
+add.onclick=()=>{if(!$('url').value.trim()){$('msg').textContent='Enter a licensed YouTube, MP4 or M3U8 URL before adding it to the queue.';return;}run('/api/owner/movie',{action:'queue',url:$('url').value.trim()});};
+nxt.onclick=()=>run('/api/owner/movie',{action:'next'});
+sub.onclick=()=>{if(movie.type==='youtube'){$('msg').textContent='YouTube captions are provided by the official player CC control. Uploaded VTT subtitles are available for MP4/M3U8.';return;}f.click();};f.onchange=async()=>{const file=f.files?.[0];if(!file)return;try{if(file.size>140000)throw new Error('Choose a .vtt file smaller than 140 KB.');if(!file.name.toLowerCase().endsWith('.vtt'))throw new Error('Choose a WebVTT (.vtt) subtitle file.');const vtt=await file.text();if(!vtt.startsWith('WEBVTT')&&!vtt.startsWith('\uFEFFWEBVTT'))throw new Error('This file is not a valid WebVTT subtitle.');await run('/api/owner/subtitle',{vtt});}catch(e){$('msg').textContent=e.message;}finally{f.value='';}};}
+</script></body>
+</html>

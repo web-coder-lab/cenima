@@ -1,0 +1,20 @@
+PASS Android sends browser-compatible SDP envelope
+PASS Android sends browser-compatible nested ICE envelope
+PASS Android accepts nested browser SDP and ICE envelopes
+PASS Browser handles the same SDP and ICE envelopes
+PASS Server relays signaling payloads without reshaping
+PASS Android sends microphone as a MediaStream for browser ontrack
+PASS Android resolves relative signed stream URLs
+PASS Android selects HLS using server-provided stream type
+PASS Android fetches member-authenticated VTT subtitles
+PASS Server supplies the same countdown and subtitle fields
+PASS Android queue controls are absent from member room
+PASS Owner queue remains implemented in owner page
+PASS Website has 106 PNG assets
+PASS Every website PNG has an identical Android resource copy
+PASS Android resource references all resolve
+PASS Android visible source contains no Urdu/Arabic script
+PASS Android launcher icon files are included
+PASS Admin dashboard stays outside public directory
+
+Cross-platform verification: 18/18 passed.
