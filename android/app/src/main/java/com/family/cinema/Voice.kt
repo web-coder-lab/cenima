@@ -161,7 +161,7 @@ class Voice(context: Context, private val net: Net, micAllowed: Boolean) {
         stream.addTrack(track)
         peer.localStream = stream
         // Give the browser a MediaStream id so its ontrack handler receives event.streams[0].
-        peer.connection.addTrack(track, listOf(stream))
+        peer.connection.addTrack(track, listOf(stream.id))
     }
 
     private fun offer(id: Int) {
