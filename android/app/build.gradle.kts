@@ -10,6 +10,7 @@ val configuredServerUrl = providers.gradleProperty("serverUrl")
     .trim()
     .trimEnd('/')
 val escapedServerUrl = configuredServerUrl.replace("\\", "\\\\").replace("\"", "\\\"")
+
 android {
     namespace = "com.family.cinema"
     compileSdk = 35
@@ -17,9 +18,23 @@ android {
         applicationId = "com.family.cinema"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.0.1"
         buildConfigField("String", "SERVER_URL", "\"$escapedServerUrl\"")
+    }
+    signingConfigs {
+        create("release") {
+            storeFile = file("../cenima-release.jks")
+            storePassword = System.getenv("KEYSTORE_PASS") ?: "CenimaSign2026"
+            keyAlias = "cenima"
+            keyPassword = System.getenv("KEY_PASS") ?: "CenimaSign2026"
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+        }
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -38,5 +53,7 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.5.1")
     implementation("io.getstream:stream-webrtc-android:1.3.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("io.socket:socket.io-client:2.1.1") { exclude(group = "org.json", module = "json") }
+    implementation("io.socket:socket.io-client:2.1.1") {
+        exclude(group = "org.json", module = "json")
+    }
 }
