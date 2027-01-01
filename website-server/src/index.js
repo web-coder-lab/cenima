@@ -482,9 +482,9 @@ app.post('/api/owner/movie', guard('owner'), wrap(async (req, res) => {
         videoId: source.videoId,
         position: history[source.url] || 0,
         rate: 1,
-        playing: true,
+        playing: false,
         stopped: false,
-        at: now + 5000,
+        at: now,
         subId: null,
         sub: null
       });
@@ -498,8 +498,8 @@ app.post('/api/owner/movie', guard('owner'), wrap(async (req, res) => {
   } else if (action === 'pause' || action === 'stop') {
     next.playing = false;
     next.stopped = action === 'stop';
+    next.position = action === 'stop' ? 0 : moviePosition();
     next.at = now;
-    if (action === 'stop') next.position = 0;
   } else if (action === 'seek' && Number.isFinite(position)) {
     next.position = Math.max(0, Number(position));
     next.at = now;

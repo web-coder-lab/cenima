@@ -144,8 +144,9 @@
         if (s.stopped) this.player.cueVideoById({ videoId: id, startSeconds: 0 });
         else if (s.countdown > 0 || !s.playing) this.player.cueVideoById({ videoId: id, startSeconds: target });
         else this.player.loadVideoById({ videoId: id, startSeconds: target });
-      } else if (s.stopped) {
-        this.player.stopVideo();
+      } else if (s.stopped || !s.playing) {
+        this.player.pauseVideo();
+        if (Math.abs(this.getCurrentTime() - target) > 1) this.player.seekTo(target, true);
       } else if (s.countdown > 0) {
         this.player.seekTo(target, true);
         this.scheduleStart(s);
@@ -213,7 +214,7 @@
           if (!this.state.playing && !this.state.stopped && Math.abs(this.getCurrentTime() - expected) > 2.5) this.player.seekTo(expected, true);
           return;
         }
-        if (actual === YT.PlayerState.PAUSED) {
+        if (actual === YT.PlayerState.PAUSED && this.state.playing) {
           this.player.seekTo(expected, true);
           this.player.playVideo();
         } else if (actual === YT.PlayerState.PLAYING && Math.abs(this.getCurrentTime() - expected) > 3.5) {

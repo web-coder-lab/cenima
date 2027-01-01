@@ -110,9 +110,9 @@ fun YouTubePlayerSurface(
                 (function(){
                   var iframe = document.querySelector('iframe');
                   if(iframe && iframe.contentWindow){
-                    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'${if (playback.playing) "playVideo" else "pauseVideo"}',args:''}),'*');
+                    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'${if (playback.playing && !playback.stopped) "playVideo" else "pauseVideo"}',args:''}),'*');
                     iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[$vol]}),'*');
-                    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[${playback.position},true]}),'*');
+                    ${if (playback.playing && !playback.stopped) "iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[" + playback.position + ",true]}),'*');" else ""}
                   }
                 })();
                 """.trimIndent(),

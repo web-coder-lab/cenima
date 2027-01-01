@@ -264,7 +264,7 @@ fun Cinema(net: Net) {
         if (current.url == null) return@LaunchedEffect
         player.setPlaybackSpeed(current.rate.coerceIn(.5f, 2f))
         val expected = target(current)
-        if (player.playbackState == Player.STATE_READY && abs(player.currentPosition - expected) > 1500L) {
+        if (current.playing && player.playbackState == Player.STATE_READY && abs(player.currentPosition - expected) > 1500L) {
             player.seekTo(expected)
         }
         player.playWhenReady = current.playing && current.countdownMs <= 0L &&
