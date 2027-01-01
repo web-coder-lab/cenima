@@ -18,8 +18,8 @@ android {
         applicationId = "com.family.cinema"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.0.2"
         buildConfigField("String", "SERVER_URL", "\"$escapedServerUrl\"")
     }
     signingConfigs {
@@ -28,6 +28,9 @@ android {
             storePassword = System.getenv("KEYSTORE_PASS") ?: "CenimaSign2026"
             keyAlias = "cenima"
             keyPassword = System.getenv("KEY_PASS") ?: "CenimaSign2026"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
     }
     buildTypes {
