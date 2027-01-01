@@ -48,63 +48,12 @@ fun YouTubePlayerSurface(
             ready = { main.post { onReady() } },
             error = { message -> main.post { onError(message) } },
             autoplayBlocked = { main.post { onAutoplayBlocked() } },
-            rateUnavailable = { rate -> main.post { onError("${rate}x playback is not available for this YouTube video.") } }
+            rateUnavailable = { rate -> main.post { onError("${rate}x not available") } }
         )
     }
     val videoId = playback.videoId ?: ""
-    val html = remember(videoId) {
-        """
-        <!doctype html>
-        <html>
-        <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <style>
-        html,body,#player{margin:0;padding:0;width:100%;height:100%;background:#05050a;overflow:hidden}
-        iframe{width:100%!important;height:100%!important;border:0}
-        </style>
-        </head>
-        <body>
-        <div id="player"></div>
-        <script>
-        var tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(tag);
-        var player;
-        function onYouTubeIframeAPIReady() {
-          player = new YT.Player('player', {
-            videoId: '$videoId',
-            playerVars: { autoplay: 1, playsinline: 1, modestbranding: 1, rel: 0, controls: 1 },
-            events: {
-              onReady: function(){ if(window.CenimaNative) CenimaNative.onReady(); },
-              onError: function(e){ if(window.CenimaNative) CenimaNative.onError('YouTube error ' + e.data, e.data); }
-            }
-          });
-        }
-        window.cenimaSync = function(state){
-          if(!player || !player.loadVideoById) return;
-          var id = state.videoId;
-          if(id && player.getVideoData && player.getVideoData().video_id !== id){
-            player.loadVideoById({videoId: id, startSeconds: state.position || 0});
-          }
-          if(state.playing) player.playVideo(); else player.pauseVideo();
-          if(typeof state.position === 'number' && Math.abs((player.getCurrentTime()||0) - state.position) > 2){
-            player.seekTo(state.position, true);
-          }
-          if(state.rate) player.setPlaybackRate(state.rate);
-        };
-        window.cenimaSetLocalAudio = function(vol, muted, duck){
-          if(!player || !player.setVolume) return;
-          var v = Math.round((muted ? 0 : vol * (duck ? 0.3 : 1)) * 100);
-          player.setVolume(v);
-          if(muted) player.mute(); else player.unMute();
-        };
-        window.cenimaPlayFromGesture = function(){ if(player) player.playVideo(); };
-        </script>
-        </body>
-        </html>
-        """.trimIndent()
-    }
+    val start = playback.position.toInt().coerceAtLeast(0)
+    val embedUrl = "https://www.youtube.com/embed/$videoId?autoplay=1&playsinline=1&modestbranding=1&rel=0&start=$start&enablejsapi=1"
 
     AndroidView(
         modifier = modifier,
@@ -119,7 +68,7 @@ fun YouTubePlayerSurface(
                 settings.javaScriptCanOpenWindowsAutomatically = true
                 settings.setSupportMultipleWindows(false)
                 settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
-                settings.userAgentString = settings.userAgentString + " CenimaApp"
+                settings.userAgentString = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                 addJavascriptInterface(bridge, "CenimaNative")
@@ -128,20 +77,21 @@ fun YouTubePlayerSurface(
                     override fun onPageFinished(view: WebView?, url: String?) {
                         super.onPageFinished(view, url)
                         pageLoaded = true
+                        main.post { onReady() }
                     }
                 }
                 keepScreenOn = true
-                loadDataWithBaseURL(
-                    "https://www.youtube.com/",
-                    html,
-                    "text/html",
-                    "UTF-8",
-                    null
-                )
+                loadUrl(embedUrl)
                 webView = this
             }
         },
-        update = { view -> webView = view },
+        update = { view ->
+            webView = view
+            val current = view.url ?: ""
+            if (!current.contains(videoId) && videoId.isNotBlank()) {
+                view.loadUrl("https://www.youtube.com/embed/$videoId?autoplay=1&playsinline=1&modestbranding=1&rel=0&start=${playback.position.toInt().coerceAtLeast(0)}&enablejsapi=1")
+            }
+        },
         onRelease = { view ->
             (view.webChromeClient as? CenimaYouTubeChromeClient)?.hideCustomView()
             view.stopLoading()
@@ -151,28 +101,28 @@ fun YouTubePlayerSurface(
         }
     )
 
-    LaunchedEffect(pageLoaded, playback, volume, muted, ducking, webView) {
+    LaunchedEffect(pageLoaded, playback.playing, playback.position, volume, muted, ducking, webView) {
         val view = webView
         if (pageLoaded && view != null) {
-            val state = JSONObject()
-                .put("type", "youtube")
-                .put("url", playback.url ?: "")
-                .put("videoId", playback.videoId ?: "")
-                .put("position", playback.position)
-                .put("rate", playback.rate.toDouble())
-                .put("playing", playback.playing)
-                .put("countdown", playback.countdownMs)
-                .put("stopped", playback.stopped)
-                .put("at", playback.atServerMs)
-                .put("serverTime", playback.serverTimeMs)
-                .put("revision", playback.revision)
-            view.evaluateJavascript("window.cenimaSync && window.cenimaSync(${state});", null)
+            val vol = if (muted) 0 else (volume * if (ducking) 0.3f else 1f) * 100
             view.evaluateJavascript(
-                "window.cenimaSetLocalAudio && window.cenimaSetLocalAudio(${volume.coerceIn(0f, 1f)}, ${muted}, ${ducking});",
+                """
+                (function(){
+                  var iframe = document.querySelector('iframe');
+                  if(iframe && iframe.contentWindow){
+                    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'${if (playback.playing) "playVideo" else "pauseVideo"}',args:''}),'*');
+                    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[$vol]}),'*');
+                    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[${playback.position},true]}),'*');
+                  }
+                })();
+                """.trimIndent(),
                 null
             )
             onPlayAction {
-                view.evaluateJavascript("window.cenimaPlayFromGesture && window.cenimaPlayFromGesture();", null)
+                view.evaluateJavascript(
+                    "document.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:''}),'*');",
+                    null
+                )
             }
         }
     }
