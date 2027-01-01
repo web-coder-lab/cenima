@@ -26,11 +26,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
 
-/**
- * Official YouTube IFrame Player API surface for Android WebView.
- * The base URL is the Android package ID, as required for the HTTP Referer identity.
- * Nothing is drawn over the YouTube iframe: all Cenima controls/status stay outside it.
- */
 @Composable
 fun YouTubePlayerSurface(
     playback: Playback,
@@ -56,10 +51,59 @@ fun YouTubePlayerSurface(
             rateUnavailable = { rate -> main.post { onError("${rate}x playback is not available for this YouTube video.") } }
         )
     }
-    val html = remember {
-        val template = context.assets.open("youtube-player.html").bufferedReader().use { it.readText() }
-        val api = context.assets.open("cenima-youtube.js").bufferedReader().use { it.readText() }
-        template.replace("<!-- CENIMA_YOUTUBE_API_ADAPTER -->", "<script>\n$api\n</script>")
+    val videoId = playback.videoId ?: ""
+    val html = remember(videoId) {
+        """
+        <!doctype html>
+        <html>
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>
+        html,body,#player{margin:0;padding:0;width:100%;height:100%;background:#05050a;overflow:hidden}
+        iframe{width:100%!important;height:100%!important;border:0}
+        </style>
+        </head>
+        <body>
+        <div id="player"></div>
+        <script>
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+        var player;
+        function onYouTubeIframeAPIReady() {
+          player = new YT.Player('player', {
+            videoId: '$videoId',
+            playerVars: { autoplay: 1, playsinline: 1, modestbranding: 1, rel: 0, controls: 1 },
+            events: {
+              onReady: function(){ if(window.CenimaNative) CenimaNative.onReady(); },
+              onError: function(e){ if(window.CenimaNative) CenimaNative.onError('YouTube error ' + e.data, e.data); }
+            }
+          });
+        }
+        window.cenimaSync = function(state){
+          if(!player || !player.loadVideoById) return;
+          var id = state.videoId;
+          if(id && player.getVideoData && player.getVideoData().video_id !== id){
+            player.loadVideoById({videoId: id, startSeconds: state.position || 0});
+          }
+          if(state.playing) player.playVideo(); else player.pauseVideo();
+          if(typeof state.position === 'number' && Math.abs((player.getCurrentTime()||0) - state.position) > 2){
+            player.seekTo(state.position, true);
+          }
+          if(state.rate) player.setPlaybackRate(state.rate);
+        };
+        window.cenimaSetLocalAudio = function(vol, muted, duck){
+          if(!player || !player.setVolume) return;
+          var v = Math.round((muted ? 0 : vol * (duck ? 0.3 : 1)) * 100);
+          player.setVolume(v);
+          if(muted) player.mute(); else player.unMute();
+        };
+        window.cenimaPlayFromGesture = function(){ if(player) player.playVideo(); };
+        </script>
+        </body>
+        </html>
+        """.trimIndent()
     }
 
     AndroidView(
@@ -70,14 +114,12 @@ fun YouTubePlayerSurface(
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
-                settings.allowFileAccess = false
-                settings.allowContentAccess = false
-                settings.javaScriptCanOpenWindowsAutomatically = false
+                settings.allowFileAccess = true
+                settings.allowContentAccess = true
+                settings.javaScriptCanOpenWindowsAutomatically = true
                 settings.setSupportMultipleWindows(false)
-                settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                settings.setSupportZoom(false)
-                settings.builtInZoomControls = false
-                settings.displayZoomControls = false
+                settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                settings.userAgentString = settings.userAgentString + " CenimaApp"
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                 addJavascriptInterface(bridge, "CenimaNative")
@@ -90,7 +132,7 @@ fun YouTubePlayerSurface(
                 }
                 keepScreenOn = true
                 loadDataWithBaseURL(
-                    "https://com.family.cinema/",
+                    "https://www.youtube.com/",
                     html,
                     "text/html",
                     "UTF-8",

@@ -322,6 +322,29 @@ fun Cinema(net: Net) {
                     onPlayAction = { action -> youtubePlayGesture = action },
                     modifier = Modifier.fillMaxSize().heightIn(min = 200.dp)
                 )
+                Label("● LIVE", Modifier.align(Alignment.TopStart).padding(10.dp)
+                    .clip(RoundedCornerShape(6.dp)).background(Red).padding(horizontal = 8.dp, vertical = 3.dp),
+                    size = 10, bold = true)
+                if (net.speaking.isNotEmpty() || net.localSpeaking) {
+                    Row(
+                        Modifier.align(Alignment.TopEnd).padding(10.dp)
+                            .clip(RoundedCornerShape(8.dp)).background(Color(0xCC1B1A2D))
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Label("🎤", size = 12)
+                        Label(
+                            if (net.localSpeaking) "You" else net.members.firstOrNull { it.id in net.speaking }?.name ?: "Voice",
+                            size = 10, bold = true, color = Color(0xFFF2DDAF)
+                        )
+                    }
+                }
+                if (youtubeStatus != null) {
+                    Label(youtubeStatus ?: "", Modifier.align(Alignment.Center)
+                        .clip(RoundedCornerShape(8.dp)).background(Color(0xCC1B1A2D))
+                        .padding(12.dp), size = 12, color = Color.White)
+                }
             } else {
                 AndroidView(
                     { PlayerView(it).apply { useController = false; keepScreenOn = true; resizeMode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT } },
